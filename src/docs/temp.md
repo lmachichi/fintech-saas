@@ -1,0 +1,1 @@
+jdbc:mariadb://db78857.public.databaseasp.net:3306/db78857?sslMode=trust
