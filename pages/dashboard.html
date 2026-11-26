@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FINTECH</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+    >
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- CSS Dashboard -->
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body>
+
+<!-- Application Layout -->
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-brand">
+            <span class="brand-icon">F</span>
+            <span class="brand-name">FINTECH</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MENU PRINCIPAL</p>
+
+            <a href="dashboard.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <span class="sidebar-footer-text">FINTECH SaaS</span>
+            <span class="sidebar-version">Version 1.0</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="main-header">
+
+            <!-- Page Title -->
+            <div class="header-title">
+                <h1>Dashboard</h1>
+                <p>Bienvenue dans votre espace financier.</p>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <!-- Theme Toggle -->
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème"
+                >
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <!-- User Profile -->
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+                    <div class="user-info">
+                    <span class="user-name" id="userName">
+                        Utilisateur
+                    </span>
+
+                        <span class="user-role">
+                        Account Owner
+                    </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Financial Summary -->
+        <section class="financial-summary">
+
+            <!-- Total Balance -->
+            <article class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-label">Solde total</span>
+                    <span class="stat-icon balance-icon">💰</span>
+                </div>
+
+                <h2 class="stat-value" id="totalBalance">
+                    R$ 0,00
+                </h2>
+
+                <p class="stat-description">
+                    Tous vos comptes
+                </p>
+            </article>
+
+            <!-- Monthly Income -->
+            <article class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-label">Revenus du mois</span>
+                    <span class="stat-icon income-icon">↗</span>
+                </div>
+
+                <h2 class="stat-value" id="monthlyIncome">
+                    R$ 0,00
+                </h2>
+
+                <p class="stat-description">
+                    Total des revenus
+                </p>
+            </article>
+
+            <!-- Monthly Expenses -->
+            <article class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-label">Dépenses du mois</span>
+                    <span class="stat-icon expense-icon">↘</span>
+                </div>
+
+                <h2 class="stat-value" id="monthlyExpenses">
+                    R$ 0,00
+                </h2>
+
+                <p class="stat-description">
+                    Total des dépenses
+                </p>
+            </article>
+
+            <!-- Net Savings -->
+            <article class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-label">Épargne nette</span>
+                    <span class="stat-icon savings-icon">📈</span>
+                </div>
+
+                <h2 class="stat-value" id="netSavings">
+                    R$ 0,00
+                </h2>
+
+                <p class="stat-description">
+                    Revenus moins dépenses
+                </p>
+            </article>
+
+        </section>
+
+
+        <!-- Charts Section -->
+        <section class="dashboard-charts">
+
+            <!-- Income and Expenses Chart -->
+            <article class="card chart-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Évolution financière</h2>
+                        <p>Revenus et dépenses mensuels</p>
+                    </div>
+
+                    <select id="chartPeriod" class="form-control chart-filter">
+                        <option value="6">6 derniers mois</option>
+                        <option value="12">12 derniers mois</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Recent Transactions -->
+        <section class="recent-transactions">
+
+            <article class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Transactions récentes</h2>
+                        <p>Les dernières opérations financières</p>
+                    </div>
+
+                    <a href="transactions.html" class="btn btn-secondary">
+                        Voir tout
+                    </a>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="table">
+
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Catégorie</th>
+                            <th>Compte</th>
+                            <th>Montant</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentTransactionsTable">
+                        <tr>
+                            <td colspan="5">
+                                Aucune transaction disponible.
+                            </td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Application JavaScript -->
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
+
+</body>
+
+</html>
