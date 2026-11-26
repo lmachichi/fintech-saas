@@ -3,53 +3,56 @@
 // AUTHENTIFICATION - CONNEXION
 // ========================================
 
-// Récupérer le formulaire HTML
+// Vérifier si le formulaire de connexion existe
 const loginForm = document.getElementById("loginForm");
 
-// Écouter la soumission du formulaire
-loginForm.addEventListener("submit", async function(event) {
+if (loginForm) {
 
-    // Empêcher le rechargement automatique de la page
-    event.preventDefault();
+    // Écouter la soumission du formulaire
+    loginForm.addEventListener("submit", async function(event) {
 
-    // Récupérer les valeurs saisies
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+        // Empêcher le rechargement automatique
+        event.preventDefault();
 
-    // Récupérer les éléments d'affichage
-    const loginError = document.getElementById("loginError");
-    const loginButton = document.getElementById("loginButton");
+        // Récupérer les identifiants
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-    // Réinitialiser le message d'erreur
-    loginError.textContent = "";
+        // Récupérer les éléments HTML
+        const loginError = document.getElementById("loginError");
+        const loginButton = document.getElementById("loginButton");
 
-    // Désactiver le bouton pendant la connexion
-    loginButton.disabled = true;
-    loginButton.textContent = "Connexion en cours...";
+        // Réinitialiser le message
+        loginError.textContent = "";
 
-    try {
+        // Désactiver le bouton
+        loginButton.disabled = true;
+        loginButton.textContent = "Connexion en cours...";
 
-        // Envoyer les identifiants au backend
-        const response = await apiPost("/auth/login", {
-            email: email,
-            password: password
-        });
+        try {
 
-        // Enregistrer le JWT
-        localStorage.setItem("token", response.accessToken);
+            // Appeler le backend
+            const response = await apiPost("/auth/login", {
+                email: email,
+                password: password
+            });
 
-        // Rediriger vers le Dashboard
-        window.location.replace("pages/dashboard.html");
+            // Enregistrer le JWT
+            localStorage.setItem("token", response.accessToken);
 
-    } catch (error) {
+            // Rediriger vers le Dashboard
+            window.location.replace("pages/dashboard.html");
 
-        // Afficher l'erreur retournée par l'API
-        loginError.textContent = error.message;
+        } catch (error) {
 
-    } finally {
+            // Afficher l'erreur
+            loginError.textContent = error.message;
 
-        // Réactiver le bouton
-        loginButton.disabled = false;
-        loginButton.textContent = "Se connecter";
-    }
-});
+        } finally {
+
+            // Réactiver le bouton
+            loginButton.disabled = false;
+            loginButton.textContent = "Se connecter";
+        }
+    });
+}
