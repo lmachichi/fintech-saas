@@ -94,7 +94,8 @@ public class SecurityConfig {
 
         // Origines autorisées
         configuration.setAllowedOrigins(List.of(
-                "http://localhost:5500"
+                "http://localhost:5500",
+                "http://souhaile.runasp.net"
         ));
 
         // Méthodes HTTP autorisées
