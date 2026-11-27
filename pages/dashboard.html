@@ -6,15 +6,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard | FINTECH</title>
+    <title>Dashboard | Cash Flow</title>
 
-    <!-- Bootstrap 5.3 -->
+    <!-- ========================================
+         BOOTSTRAP
+    ======================================== -->
     <link
             href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
             rel="stylesheet"
     >
 
-    <!-- Google Fonts -->
+    <!-- ========================================
+         GOOGLE FONTS
+    ======================================== -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -23,10 +27,14 @@
             rel="stylesheet"
     >
 
-    <!-- CSS global -->
+    <!-- ========================================
+         FINTECH CSS
+    ======================================== -->
+
+    <!-- Styles communs -->
     <link rel="stylesheet" href="../assets/css/style.css">
 
-    <!-- CSS Dashboard -->
+    <!-- Styles spécifiques Dashboard -->
     <link rel="stylesheet" href="../assets/css/dashboard.css">
 
 </head>
@@ -35,12 +43,19 @@
 
 <div class="app-layout">
 
-    <!-- Sidebar -->
+    <!-- ========================================
+         SIDEBAR
+    ======================================== -->
+
     <aside class="sidebar">
 
+        <!-- Brand -->
         <div class="sidebar-brand">
-            <span class="brand-icon">F</span>
-            <span class="brand-name">FINTECH</span>
+
+            <span class="brand-icon">C</span>
+
+            <span class="brand-name">Cash Flow</span>
+
         </div>
 
         <!-- Navigation -->
@@ -82,22 +97,40 @@
 
         <!-- Sidebar Footer -->
         <div class="sidebar-footer">
-            <span class="sidebar-footer-text">FINTECH SaaS</span>
-            <span class="sidebar-version">Version 1.0</span>
+
+            <span class="sidebar-footer-text">
+                FINTECH SaaS
+            </span>
+
+            <span class="sidebar-version">
+                Version 1.0
+            </span>
+
         </div>
 
     </aside>
 
 
-    <!-- Main Content -->
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+
     <main class="main-content">
 
-        <!-- Header -->
+        <!-- ========================================
+             HEADER
+        ======================================== -->
+
         <header class="main-header">
 
             <div class="header-title">
+
                 <h1>Dashboard</h1>
-                <p>Bienvenue dans votre espace financier.</p>
+
+                <p>
+                    Bienvenue dans votre espace financier.
+                </p>
+
             </div>
 
             <div class="header-actions">
@@ -139,7 +172,10 @@
         </header>
 
 
-        <!-- Financial Summary -->
+        <!-- ========================================
+             FINANCIAL SUMMARY
+        ======================================== -->
+
         <section class="financial-summary">
 
             <!-- Total Balance -->
@@ -268,7 +304,10 @@
         </section>
 
 
-        <!-- Charts Section -->
+        <!-- ========================================
+             DASHBOARD CHARTS
+        ======================================== -->
+
         <section class="dashboard-charts">
 
             <article class="card chart-card">
@@ -289,7 +328,8 @@
 
                     <select
                             id="chartPeriod"
-                            class="form-control chart-filter"
+                            class="form-select chart-filter"
+                            aria-label="Sélectionner la période du graphique"
                     >
                         <option value="6">6 derniers mois</option>
                         <option value="12">12 derniers mois</option>
@@ -306,7 +346,10 @@
         </section>
 
 
-        <!-- Recent Transactions -->
+        <!-- ========================================
+             RECENT TRANSACTIONS
+        ======================================== -->
+
         <section class="recent-transactions">
 
             <article class="card">
@@ -325,7 +368,10 @@
 
                     </div>
 
-                    <a href="transactions.html" class="btn btn-secondary">
+                    <a
+                            href="transactions.html"
+                            class="btn btn-secondary"
+                    >
                         Voir tout
                     </a>
 
@@ -370,13 +416,17 @@
 </div>
 
 
-<!-- Bootstrap JavaScript -->
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<!-- Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<!-- Application JavaScript -->
+<!-- FINTECH Application -->
 <script src="../assets/js/api.js"></script>
 <script src="../assets/js/auth.js"></script>
 <script src="../assets/js/app.js"></script>

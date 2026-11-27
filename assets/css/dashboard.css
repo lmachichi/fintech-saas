@@ -1,153 +1,11 @@
 
 /* ========================================
-   DASHBOARD LAYOUT
+   FINTECH - DASHBOARD
+   Styles spécifiques au Dashboard uniquement
 ======================================== */
 
-.app-layout {
-    display: flex;
-    min-height: 100vh;
-    background-color: var(--background);
-}
-
 /* ========================================
-   SIDEBAR
-======================================== */
-
-.sidebar {
-    width: 250px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding: 24px 16px;
-    background-color: var(--surface);
-    border-right: 1px solid var(--border);
-    flex-shrink: 0;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 40px;
-}
-
-.sidebar-nav a {
-    display: block;
-    padding: 12px 16px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    border-radius: var(--radius-medium);
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.sidebar-nav a:hover,
-.sidebar-nav a.active {
-    color: var(--primary);
-    background-color: var(--surface-secondary);
-}
-
-/* ========================================
-   MAIN CONTENT
-======================================== */
-
-.main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 32px;
-}
-
-
-
-
-
-/* ========================================
-   MAIN HEADER
-======================================== */
-
-.main-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 32px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-}
-
-.header-title h1 {
-    margin-bottom: 6px;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.header-title p {
-    margin: 0;
-    color: var(--text-secondary);
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-/* Theme Toggle */
-
-.theme-toggle {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background-color: var(--surface);
-    cursor: pointer;
-    font-size: 18px;
-}
-
-/* User Profile */
-
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.user-avatar {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background-color: var(--primary);
-    color: white;
-    font-weight: 600;
-}
-
-.user-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.user-name {
-    color: var(--text);
-    font-weight: 600;
-}
-
-.user-role {
-    color: var(--text-secondary);
-    font-size: 12px;
-}
-
-
-
-
-/* ========================================
-   FINANCIAL SUMMARY
+   1. RÉSUMÉ FINANCIER
 ======================================== */
 
 .financial-summary {
@@ -159,9 +17,13 @@
 
 .stat-card {
     padding: 24px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-large);
+
     box-shadow: var(--shadow-card);
 }
 
@@ -174,7 +36,7 @@
 }
 
 .stat-label {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 14px;
     font-weight: 500;
 }
@@ -182,51 +44,52 @@
 .stat-icon {
     width: 40px;
     height: 40px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: var(--radius-medium);
     font-size: 20px;
 }
 
+/* Icônes financières */
+
 .balance-icon {
-    background-color: #e8efff;
+    background-color: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
 }
 
 .income-icon {
-    background-color: #e4f7ed;
-    color: #16834b;
+    background-color: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
 }
 
 .expense-icon {
-    background-color: #fdeaea;
-    color: #d93636;
+    background-color: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
 }
 
 .savings-icon {
-    background-color: #f2eaff;
+    background-color: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
 }
 
 .stat-value {
     margin-bottom: 8px;
-    color: var(--text);
+    color: var(--color-text);
     font-size: 25px;
     font-weight: 700;
 }
 
 .stat-description {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 13px;
 }
 
-
-
-
-
-
 /* ========================================
-   DASHBOARD CHARTS
+   2. GRAPHIQUES
 ======================================== */
 
 .dashboard-charts {
@@ -250,7 +113,7 @@
 
 .chart-card .card-header p {
     margin: 6px 0 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 13px;
 }
 
@@ -264,13 +127,8 @@
     height: 320px;
 }
 
-
-
-
-
-
 /* ========================================
-   RECENT TRANSACTIONS
+   3. TRANSACTIONS RÉCENTES
 ======================================== */
 
 .recent-transactions {
@@ -291,106 +149,55 @@
 
 .recent-transactions .card-header p {
     margin: 6px 0 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 13px;
 }
 
 .recent-transactions .table {
     width: 100%;
     margin-bottom: 0;
-    color: var(--text);
-    background-color: transparent;
 }
 
 .recent-transactions .table th {
     padding: 14px 16px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-border);
     white-space: nowrap;
 }
 
 .recent-transactions .table td {
     padding: 16px;
+    color: var(--color-text);
     vertical-align: middle;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .recent-transactions .table tbody tr:last-child td {
     border-bottom: none;
 }
 
-
-
-
-
-
-
 /* ========================================
-   DASHBOARD RESPONSIVE
+   4. RESPONSIVE - DASHBOARD
 ======================================== */
 
 /* Tablettes */
+
 @media (max-width: 992px) {
-
-    .sidebar {
-        width: 210px;
-    }
-
-    .main-content {
-        padding: 24px;
-    }
-
     .financial-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .chart-container {
+        height: 300px;
+    }
 }
 
-/* Mobiles */
+/* Smartphones */
+
 @media (max-width: 576px) {
-
-    .app-layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
-        padding: 16px;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 16px;
-    }
-
-    .sidebar-nav a {
-        padding: 8px 10px;
-        font-size: 13px;
-    }
-
-    .main-content {
-        padding: 16px;
-    }
-
-    .main-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .header-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-
     .financial-summary {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -400,14 +207,23 @@
         padding: 18px;
     }
 
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .chart-card {
+        padding: 16px;
+    }
+
     .chart-card .card-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
     }
 
     .chart-filter {
-        max-width: 100%;
         width: 100%;
+        max-width: 100%;
     }
 
     .chart-container {
@@ -422,11 +238,4 @@
         align-items: flex-start;
         flex-direction: column;
     }
-
 }
-
-
-
-
-
-

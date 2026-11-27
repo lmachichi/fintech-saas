@@ -1,0 +1,551 @@
+
+/* ========================================
+   FINTECH - LOGIN / LANDING PAGE
+======================================== */
+
+/* ========================================
+   1. VARIABLES LOCALES
+======================================== */
+
+.landing-page {
+    --landing-bg: #f8fafc;
+    --landing-surface: #ffffff;
+    --landing-text: #0f172a;
+    --landing-muted: #64748b;
+    --landing-border: #e2e8f0;
+    --landing-primary: #2563eb;
+    --landing-primary-hover: #1d4ed8;
+    --landing-soft: #eff6ff;
+    --landing-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    color: var(--landing-text);
+    background: var(--landing-bg);
+
+    transition:
+            background 0.25s ease,
+            color 0.25s ease;
+}
+
+/* ========================================
+   2. MODE SOMBRE
+======================================== */
+
+html[data-theme="dark"] .landing-page {
+    --landing-bg: #0f172a;
+    --landing-surface: #1e293b;
+    --landing-text: #f1f5f9;
+    --landing-muted: #94a3b8;
+    --landing-border: #334155;
+    --landing-primary: #3b82f6;
+    --landing-primary-hover: #2563eb;
+    --landing-soft: #1e3a5f;
+    --landing-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   3. HEADER
+======================================== */
+
+.landing-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 16px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--landing-border);
+    background: var(--landing-surface);
+}
+
+.landing-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--landing-text);
+    text-decoration: none;
+}
+
+.brand-symbol {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    background: var(--landing-primary);
+    border-radius: 12px;
+
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-tagline {
+    color: var(--landing-muted);
+    font-size: 0.85rem;
+}
+
+/* Bouton de thème uniquement sur la landing page */
+
+.landing-page .theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--landing-text);
+    background: var(--landing-soft);
+    border: 1px solid var(--landing-border);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.landing-page .theme-toggle:hover {
+    background: var(--landing-border);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   4. CONTENU PRINCIPAL
+======================================== */
+
+.landing-main {
+    width: 100%;
+    max-width: 1200px;
+
+    flex: 1;
+
+    margin: 0 auto;
+    padding: 60px 24px;
+
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    gap: 80px;
+}
+
+/* ========================================
+   5. SECTION HERO
+======================================== */
+
+.hero-section {
+    max-width: 600px;
+}
+
+.hero-badge {
+    width: fit-content;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+    padding: 8px 14px;
+
+    color: var(--landing-primary);
+    background: var(--landing-soft);
+    border: 1px solid var(--landing-border);
+    border-radius: 50px;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.hero-section h1 {
+    margin-bottom: 24px;
+
+    color: var(--landing-text);
+
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.hero-section h1 span {
+    color: var(--landing-primary);
+}
+
+.hero-description {
+    max-width: 520px;
+
+    margin-bottom: 32px;
+
+    color: var(--landing-muted);
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   6. FONCTIONNALITÉS
+======================================== */
+
+.hero-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.feature-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--landing-primary);
+    background: var(--landing-soft);
+    border: 1px solid var(--landing-border);
+    border-radius: 12px;
+
+    font-size: 1.2rem;
+}
+
+.feature-content h3 {
+    margin: 0 0 4px;
+
+    color: var(--landing-text);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.feature-content p {
+    margin: 0;
+
+    color: var(--landing-muted);
+
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   7. SECTION LOGIN
+======================================== */
+
+.login-section {
+    width: 100%;
+}
+
+.login-card {
+    width: 100%;
+
+    padding: 36px;
+
+    background: var(--landing-surface);
+    border: 1px solid var(--landing-border);
+    border-radius: 20px;
+
+    box-shadow: var(--landing-shadow);
+
+    transition:
+            background 0.25s ease,
+            border-color 0.25s ease;
+}
+
+.login-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.login-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    color: var(--landing-primary);
+    background: var(--landing-soft);
+    border-radius: 16px;
+
+    font-size: 1.5rem;
+}
+
+.login-header h2 {
+    margin-bottom: 8px;
+
+    color: var(--landing-text);
+
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.login-header p {
+    margin: 0;
+
+    color: var(--landing-muted);
+
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   8. FORMULAIRE
+======================================== */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-card label {
+    color: var(--landing-text);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    color: var(--landing-text);
+    background: var(--landing-bg);
+    border: 1px solid var(--landing-border);
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.login-card input::placeholder {
+    color: var(--landing-muted);
+}
+
+.login-card input:focus {
+    outline: none;
+
+    border-color: var(--landing-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ========================================
+   9. BOUTON DE CONNEXION
+======================================== */
+
+#loginButton {
+    width: 100%;
+    min-height: 50px;
+
+    margin-top: 5px;
+    padding: 12px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #ffffff;
+    background: var(--landing-primary);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+            background 0.2s,
+            transform 0.2s;
+}
+
+#loginButton:hover:not(:disabled) {
+    background: var(--landing-primary-hover);
+    transform: translateY(-1px);
+}
+
+#loginButton:active {
+    transform: translateY(0);
+}
+
+#loginButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   10. MESSAGE D'ERREUR
+======================================== */
+
+#loginError {
+    display: none;
+
+    margin-top: 16px;
+    padding: 12px 14px;
+
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.08);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* ========================================
+   11. SÉCURITÉ
+======================================== */
+
+.login-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 24px;
+
+    color: var(--landing-muted);
+
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+.landing-footer {
+    width: 100%;
+
+    padding: 20px 5%;
+
+    color: var(--landing-muted);
+    border-top: 1px solid var(--landing-border);
+
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* ========================================
+   13. RESPONSIVE - TABLETTES
+======================================== */
+
+@media (max-width: 950px) {
+    .landing-main {
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.7rem;
+    }
+
+    .login-card {
+        padding: 28px;
+    }
+}
+
+/* ========================================
+   14. RESPONSIVE - MOBILES
+======================================== */
+
+@media (max-width: 600px) {
+    .landing-header {
+        min-height: 65px;
+        padding: 12px 20px;
+    }
+
+    .header-tagline {
+        display: none;
+    }
+
+    .landing-main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        padding: 40px 20px;
+    }
+
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-badge {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-section h1 {
+        font-size: 2.4rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+
+        font-size: 0.95rem;
+    }
+
+    .hero-features {
+        text-align: left;
+    }
+
+    .login-card {
+        padding: 26px 20px;
+    }
+
+    .landing-footer {
+        padding: 18px 20px;
+    }
+}

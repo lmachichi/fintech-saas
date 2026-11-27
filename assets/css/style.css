@@ -1,53 +1,70 @@
+                              /* ========================================
+                                 FINTECH - GLOBAL DESIGN SYSTEM
+                              ======================================== */
+
+                              /* ========================================
+
+                              1. VARIABLES - THÈME CLAIR
+                              ======================================== */
+
+                          :root {
+                              color-scheme: light;
+
+                              /* Couleurs principales */
+                              --color-primary: #2563eb;
+                              --color-primary-hover: #1d4ed8;
+                              --color-secondary: #64748b;
+                              --color-success: #16a34a;
+                              --color-danger: #dc2626;
+                              --color-warning: #d97706;
+                              --color-info: #0891b2;
+
+                              /* Arrière-plans */
+                              --color-background: #f8fafc;
+                              --color-surface: #ffffff;
+                              --color-surface-secondary: #f1f5f9;
+
+                              /* Textes */
+                              --color-text: #0f172a;
+                              --color-text-secondary: #64748b;
+
+                              /* Bordures et ombres */
+                              --color-border: #e2e8f0;
+                              --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+                              /* Dimensions */
+                              --radius-small: 6px;
+                              --radius-medium: 10px;
+                              --radius-large: 16px;
+
+                              /* Espacements */
+                              --spacing-small: 8px;
+                              --spacing-medium: 16px;
+                              --spacing-large: 24px;
+
+                              /* Typographie */
+                              --font-family: "Inter", Arial, sans-serif;
+
+                              /* Layout */
+                              --sidebar-width: 250px;
+                              --header-height: auto;
+                          }
 
 /* ========================================
-   FINTECH - GLOBAL DESIGN SYSTEM
-   ======================================== */
+2. VARIABLES - THÈME SOMBRE
+======================================== */
 
-/* Thème clair (par défaut) */
-:root {
-    color-scheme: light;
-
-    /* Couleurs principales */
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-secondary: #64748b;
-    --color-success: #16a34a;
-    --color-danger: #dc2626;
-    --color-warning: #d97706;
-
-    /* Arrière-plans */
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-secondary: #f1f5f9;
-
-    /* Textes */
-    --color-text: #0f172a;
-    --color-text-secondary: #64748b;
-
-    /* Bordures et ombres */
-    --color-border: #e2e8f0;
-    --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
-
-    /* Dimensions */
-    --radius-small: 6px;
-    --radius-medium: 10px;
-    --radius-large: 16px;
-
-    /* Espacements */
-    --spacing-small: 8px;
-    --spacing-medium: 16px;
-    --spacing-large: 24px;
-
-    /* Typographie */
-    --font-family: "Inter", Arial, sans-serif;
-}
-
-/* Thème sombre */
 [data-theme="dark"] {
     color-scheme: dark;
 
     --color-primary: #60a5fa;
     --color-primary-hover: #93c5fd;
+
+    --color-secondary: #94a3b8;
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+    --color-warning: #fbbf24;
+    --color-info: #22d3ee;
 
     --color-background: #0f172a;
     --color-surface: #1e293b;
@@ -61,31 +78,32 @@
 }
 
 /* ========================================
-   GLOBAL STYLES
-   ======================================== */
+3. RESET ET STYLES GLOBAUX
+======================================== */
 
-/* Réinitialisation */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Corps de l'application */
+html {
+    min-height: 100%;
+}
+
 body {
+    min-height: 100vh;
     font-family: var(--font-family);
-    background-color: var(--color-background);
-    color: var(--color-text);
     font-size: 15px;
     line-height: 1.6;
-    min-height: 100vh;
+    color: var(--color-text);
+    background-color: var(--color-background);
 
     transition:
             background-color 0.3s ease,
             color 0.3s ease;
 }
 
-/* Titres */
 h1,
 h2,
 h3,
@@ -97,12 +115,10 @@ h6 {
     line-height: 1.3;
 }
 
-/* Paragraphes */
 p {
     color: var(--color-text-secondary);
 }
 
-/* Liens */
 a {
     color: var(--color-primary);
     text-decoration: none;
@@ -113,19 +129,12 @@ a:hover {
     color: var(--color-primary-hover);
 }
 
-/* Images */
 img {
-    max-width: 100%;
     display: block;
+    max-width: 100%;
 }
 
-/* Boutons */
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-/* Champs de formulaire */
+button,
 input,
 select,
 textarea {
@@ -133,7 +142,15 @@ textarea {
     font-size: inherit;
 }
 
-/* Conteneur principal */
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
 .container {
     width: 100%;
     max-width: 1440px;
@@ -141,33 +158,282 @@ textarea {
     padding: 0 var(--spacing-large);
 }
 
-/* Sélection de texte */
-::selection {
-    background-color: var(--color-primary);
-    color: #ffffff;
+/* ========================================
+4. LAYOUT PRINCIPAL
+======================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-background);
 }
 
-
-
-
-
-
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    background-color: var(--color-background);
+}
 
 /* ========================================
-   BUTTONS
-   ======================================== */
+5. SIDEBAR
+======================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 16px;
+
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-medium);
+
+    background-color: var(--color-primary);
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.brand-name {
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.nav-section-title {
+    margin: 0 0 8px;
+    padding: 0 12px;
+
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav a,
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    color: var(--color-text-secondary);
+    background-color: transparent;
+
+    border: none;
+    border-radius: var(--radius-medium);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav .nav-link:hover,
+.sidebar-nav a.active,
+.sidebar-nav .nav-link.active {
+    color: var(--color-primary);
+    background-color: var(--color-surface-secondary);
+}
+
+.nav-icon {
+    width: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin-top: auto;
+    padding: 20px 12px 0;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.sidebar-footer-text {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar-version {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+/* ========================================
+6. HEADER PRINCIPAL
+======================================== */
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-title h1 {
+    margin-bottom: 6px;
+    color: var(--color-text);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.header-title p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Bouton de thème */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    font-size: 18px;
+
+    transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--color-surface-secondary);
+}
+
+/* Profil utilisateur */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+    color: #ffffff;
+
+    font-weight: 600;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-name {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-role {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+/* ========================================
+7. BOUTONS COMMUNS
+======================================== */
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     padding: 10px 18px;
+
     border: 1px solid transparent;
     border-radius: var(--radius-medium);
+
     font-size: 14px;
     font-weight: 600;
-    transition: all 0.2s ease;
+
+    transition:
+            background-color 0.2s ease,
+            color 0.2s ease,
+            border-color 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .btn-primary {
@@ -175,7 +441,7 @@ textarea {
     color: #ffffff;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
     background-color: var(--color-primary-hover);
     color: #ffffff;
 }
@@ -186,20 +452,51 @@ textarea {
     border-color: var(--color-border);
 }
 
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: #ffffff;
+}
+
 .btn-danger {
     background-color: var(--color-danger);
     color: #ffffff;
 }
 
+.btn-warning {
+    background-color: var(--color-warning);
+    color: #ffffff;
+}
+
+/* Boutons Bootstrap */
+
+.btn-outline-primary {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
 /* ========================================
-   CARDS
-   ======================================== */
+8. CARTES COMMUNES
+======================================== */
 
 .card {
+    padding: var(--spacing-large);
+
     background-color: var(--color-surface);
+    color: var(--color-text);
+
     border: 1px solid var(--color-border);
     border-radius: var(--radius-large);
-    padding: var(--spacing-large);
+
     box-shadow: var(--shadow-card);
 }
 
@@ -207,17 +504,37 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+
     margin-bottom: var(--spacing-medium);
+    padding: 0 0 var(--spacing-medium);
+
+    color: var(--color-text);
+    background-color: transparent;
+
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.card-body {
+    color: var(--color-text);
 }
 
 .card-title {
+    margin: 0;
+    color: var(--color-text);
     font-size: 16px;
     font-weight: 600;
 }
 
+.card-header p,
+.card-body p {
+    color: var(--color-text-secondary);
+}
+
 /* ========================================
-   FORMS
-   ======================================== */
+9. FORMULAIRES COMMUNS
+======================================== */
 
 .form-group {
     display: flex;
@@ -226,30 +543,90 @@ textarea {
     margin-bottom: var(--spacing-medium);
 }
 
-.form-label {
+.form-label,
+label.form-label {
     color: var(--color-text);
     font-size: 14px;
     font-weight: 600;
 }
 
-.form-control {
+.form-control,
+.form-select {
     width: 100%;
-    padding: 11px 14px;
+    min-height: 44px;
+
+    padding: 10px 14px;
+
     background-color: var(--color-surface);
     color: var(--color-text);
+
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
+
     outline: none;
-    transition: border-color 0.2s ease;
+
+    font-family: var(--font-family);
+    font-size: 14px;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
 }
 
-.form-control:focus {
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
+}
+
+.form-select option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-check-input {
+    border-color: var(--color-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-primary);
     border-color: var(--color-primary);
 }
 
+.form-check-label {
+    color: var(--color-text);
+}
+
+/* Messages */
+
+.alert {
+    border-radius: var(--radius-medium);
+}
+
 /* ========================================
-   TABLES
-   ======================================== */
+10. TABLEAUX COMMUNS
+======================================== */
 
 .table-container {
     width: 100%;
@@ -258,14 +635,29 @@ textarea {
 
 .table {
     width: 100%;
+    margin-bottom: 0;
+
+    color: var(--color-text);
+    background-color: transparent;
+
     border-collapse: collapse;
     text-align: left;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--color-text);
+    --bs-table-border-color: var(--color-border);
+    --bs-table-striped-bg: var(--color-surface-secondary);
+    --bs-table-striped-color: var(--color-text);
+    --bs-table-hover-bg: var(--color-surface-secondary);
+    --bs-table-hover-color: var(--color-text);
 }
 
 .table th,
 .table td {
     padding: 14px 16px;
+    color: var(--color-text);
     border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
 }
 
 .table th {
@@ -273,27 +665,57 @@ textarea {
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .table td {
-    color: var(--color-text);
     font-size: 14px;
 }
 
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
 
+.table > :not(caption) > * > * {
+    color: var(--color-text);
+    background-color: transparent;
+    border-bottom-color: var(--color-border);
+}
 
+.table-hover > tbody > tr:hover > * {
+    color: var(--color-text);
+    background-color: var(--color-surface-secondary);
+}
 
+/* Couleurs financières */
 
+.text-success {
+    color: var(--color-success) !important;
+}
 
+.text-danger {
+    color: var(--color-danger) !important;
+}
 
 /* ========================================
-   RESPONSIVE DESIGN
-   ======================================== */
+11. RESPONSIVE COMMUN
+======================================== */
 
 /* Tablettes */
+
 @media (max-width: 992px) {
+
     .container {
         padding: 0 18px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
     }
 
     .card {
@@ -302,7 +724,9 @@ textarea {
 }
 
 /* Smartphones */
+
 @media (max-width: 576px) {
+
     body {
         font-size: 14px;
     }
@@ -311,14 +735,62 @@ textarea {
         padding: 0 12px;
     }
 
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+
+        padding: 16px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+    }
+
+    .sidebar-nav a,
+    .sidebar-nav .nav-link {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .main-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+    }
+
+    .header-title h1 {
+        font-size: 23px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
     .card {
         padding: 16px;
         border-radius: var(--radius-medium);
-    }
-
-    .btn {
-        padding: 9px 14px;
-        font-size: 13px;
     }
 
     .card-header {
@@ -326,104 +798,14 @@ textarea {
         gap: 10px;
     }
 
+    .btn {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
     .table th,
     .table td {
         padding: 10px;
         white-space: nowrap;
     }
-}
-
-
-
-
-
-
-
-
-
-
-/* ==========================
-   LOGIN PAGE
-========================== */
-
-.login-container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
-}
-
-.login-card {
-    width: 100%;
-    max-width: 420px;
-    padding: 36px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
-}
-
-.login-header {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.login-header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.login-header p {
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.login-card .form-group {
-    margin-bottom: 20px;
-}
-
-.login-card label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
-
-.login-card input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--input-bg);
-    color: var(--text-primary);
-    font-size: 14px;
-}
-
-.login-card input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
-.login-card button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 8px;
-    background: var(--primary-color);
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.login-card button:hover {
-    opacity: 0.9;
-}
-
-#loginError {
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: 15px;
 }

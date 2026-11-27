@@ -1,0 +1,510 @@
+
+/* ========================================
+   FINTECH - ACCOUNTS
+   Harmonisation avec Dashboard
+======================================== */
+
+/* ========================================
+   1. PAGE
+======================================== */
+
+.accounts-page {
+    min-width: 0;
+}
+
+.account-form-section,
+.accounts-list-section {
+    margin-bottom: 24px;
+}
+
+/* ========================================
+   2. CARTES
+======================================== */
+
+.account-card {
+    padding: 24px;
+    overflow: hidden;
+}
+
+.account-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 0 20px;
+    margin: 0 0 20px;
+
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.account-card .card-body {
+    padding: 0;
+}
+
+.account-card .card-title {
+    margin: 0 0 6px;
+
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.account-card .card-subtitle {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   3. FORMULAIRE
+======================================== */
+
+.account-card .form-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.account-card .form-control,
+.account-card .form-select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-family: var(--font-family);
+    font-size: 14px;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background-color 0.2s ease;
+}
+
+.account-card .form-control::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
+.account-card .form-control:focus,
+.account-card .form-select:focus {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+
+    outline: none;
+}
+
+.account-card .form-select option {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+/* ========================================
+   4. MESSAGES
+======================================== */
+
+.account-message {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.account-error:not(:empty) {
+    margin: 16px 0 12px;
+    padding: 11px 14px;
+
+    color: var(--color-danger);
+    background-color: rgba(220, 38, 38, 0.08);
+
+    border: 1px solid rgba(220, 38, 38, 0.15);
+    border-radius: var(--radius-small);
+}
+
+.account-success:not(:empty) {
+    margin: 16px 0 12px;
+    padding: 11px 14px;
+
+    color: var(--color-success);
+    background-color: rgba(22, 163, 74, 0.08);
+
+    border: 1px solid rgba(22, 163, 74, 0.15);
+    border-radius: var(--radius-small);
+}
+
+/* ========================================
+   5. BOUTONS
+======================================== */
+
+.account-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.account-form-actions .btn,
+.accounts-list-header .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-medium);
+}
+
+.account-card .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   6. LISTE DES COMPTES
+======================================== */
+
+#accountsList {
+    width: 100%;
+    min-width: 0;
+
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.accounts-loading {
+    margin: 0;
+    padding: 20px 0;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Tables éventuellement générées par accounts.js */
+
+#accountsList .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#accountsList .table {
+    width: 100%;
+    min-width: 600px;
+    margin-bottom: 0;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--color-text);
+    --bs-table-border-color: var(--color-border);
+    --bs-table-hover-bg: var(--color-surface-secondary);
+    --bs-table-hover-color: var(--color-text);
+
+    color: var(--color-text);
+    background-color: transparent;
+}
+
+#accountsList .table thead th {
+    padding: 14px 16px;
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#accountsList .table tbody td {
+    padding: 14px 16px;
+
+    color: var(--color-text);
+    background-color: transparent;
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+#accountsList .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Cartes éventuellement générées par accounts.js */
+
+#accountsList .card {
+    margin-bottom: 16px;
+    padding: 18px;
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-card);
+}
+
+#accountsList .card:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   7. MODAL
+======================================== */
+
+.account-modal {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.account-modal .modal-header {
+    padding: 22px 24px 18px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.account-modal .modal-title {
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.account-modal .modal-subtitle {
+    margin: 6px 0 0;
+
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.account-modal .modal-body {
+    padding: 24px;
+}
+
+.account-modal .form-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.account-modal .form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-family: var(--font-family);
+    font-size: 14px;
+}
+
+.account-modal .form-control:focus {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+
+    outline: none;
+}
+
+.account-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.account-modal-actions .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-medium);
+}
+
+/* Bouton de fermeture */
+
+.account-modal .btn-close {
+    opacity: 0.7;
+}
+
+.account-modal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Fond du modal */
+
+.modal-backdrop.show {
+    opacity: 0.55;
+}
+
+/* ========================================
+   8. MODE SOMBRE
+======================================== */
+
+[data-theme="dark"] .account-card {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-card .card-header {
+    background-color: transparent;
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-card .form-control,
+[data-theme="dark"] .account-card .form-select,
+[data-theme="dark"] .account-modal .form-control {
+    color: var(--color-text);
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-card .form-control:focus,
+[data-theme="dark"] .account-card .form-select:focus,
+[data-theme="dark"] .account-modal .form-control:focus {
+    color: var(--color-text);
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .account-card .form-select option {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+[data-theme="dark"] .account-modal {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-modal .modal-header {
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .account-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] #accountsList .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--color-text);
+    --bs-table-border-color: var(--color-border);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: var(--color-text);
+}
+
+[data-theme="dark"] #accountsList .table thead th {
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+}
+
+[data-theme="dark"] #accountsList .table tbody td {
+    color: var(--color-text);
+    background-color: transparent;
+}
+
+/* ========================================
+   9. RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .account-card {
+        padding: 20px;
+    }
+
+    .account-card .card-header {
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+    }
+
+    .accounts-list-header {
+        align-items: flex-start !important;
+        gap: 12px;
+    }
+
+    .account-modal .modal-header {
+        padding: 20px;
+    }
+
+    .account-modal .modal-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .account-form-section,
+    .accounts-list-section {
+        margin-bottom: 20px;
+    }
+
+    .account-card {
+        padding: 16px;
+    }
+
+    .account-card .card-title {
+        font-size: 16px;
+    }
+
+    .account-card .card-subtitle {
+        font-size: 12px;
+    }
+
+    .accounts-list-header {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .accounts-list-header .btn {
+        width: 100%;
+    }
+
+    .account-form-actions .btn {
+        width: 100%;
+    }
+
+    .account-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .account-modal-actions .btn {
+        width: 100%;
+    }
+}
