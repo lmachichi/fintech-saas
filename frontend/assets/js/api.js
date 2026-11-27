@@ -11,10 +11,10 @@
 
 
 // Adresse de base du backend Spring Boot
-//const API_BASE_URL = "https://fintech-api-l2bh.onrender.com/api";
+const API_BASE_URL = "https://fintech-api-l2bh.onrender.com/api";
 
 // Adresse de base du backend Spring Boot
-const API_BASE_URL = "http://localhost:8080/api";
+//const API_BASE_URL = "http://localhost:8080/api";
 
 // ========================================
 // FONCTION PRINCIPALE DE COMMUNICATION
