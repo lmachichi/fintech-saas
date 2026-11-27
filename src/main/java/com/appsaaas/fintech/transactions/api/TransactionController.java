@@ -1,31 +1,32 @@
+
 package com.appsaaas.fintech.transactions.api;
 
-// DTO
+// DTO.
 import com.appsaaas.fintech.transactions.api.dto.CreateTransactionRequest;
+import com.appsaaas.fintech.transactions.api.dto.UpdateTransactionRequest;
 import com.appsaaas.fintech.transactions.api.dto.TransactionResponse;
 
-// Domain
+// Domain.
 import com.appsaaas.fintech.transactions.domain.FinancialTransaction;
 
-// Service
+// Service.
 import com.appsaaas.fintech.transactions.application.TransactionService;
 
-// Spring Security
+// Spring Security.
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.access.prepost.PreAuthorize;
 
-// Spring Web
+// Spring Web.
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-// Validation
+// Validation.
 import jakarta.validation.Valid;
 
-// Java
+// Java.
 import java.util.UUID;
-
 import java.util.List;
 
 // Controller REST.
@@ -38,10 +39,14 @@ public class TransactionController {
     // Injection du Service.
     public TransactionController(
             TransactionService transactionService) {
+
         this.transactionService = transactionService;
     }
 
-    // Créer une transaction.
+    // ========================================
+    // CRÉER UNE TRANSACTION
+    // ========================================
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('OWNER', 'ADMIN', 'USER')")
@@ -68,7 +73,62 @@ public class TransactionController {
         return toResponse(transaction);
     }
 
-    // Récupérer le tenant depuis le JWT.
+    // ========================================
+    // MODIFIER UNE TRANSACTION
+    // ========================================
+
+    @PutMapping("/{transactionId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN', 'USER')")
+    public TransactionResponse updateTransaction(
+            @PathVariable UUID transactionId,
+            @Valid @RequestBody UpdateTransactionRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        // Récupérer le tenant depuis le JWT.
+        UUID tenantId = extractTenantId(jwt);
+
+        // Appeler le Service.
+        FinancialTransaction transaction =
+                transactionService.updateTransaction(
+                        tenantId,
+                        transactionId,
+                        request.accountId(),
+                        request.categoryId(),
+                        request.type(),
+                        request.amount(),
+                        request.description(),
+                        request.transactionDate()
+                );
+
+        // Transformer l'entité en DTO Response.
+        return toResponse(transaction);
+    }
+
+    // ========================================
+    // SUPPRIMER UNE TRANSACTION
+    // ========================================
+
+    @DeleteMapping("/{transactionId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN', 'USER')")
+    public void deleteTransaction(
+            @PathVariable UUID transactionId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        // Récupérer le tenant depuis le JWT.
+        UUID tenantId = extractTenantId(jwt);
+
+        // Appeler le Service pour supprimer la transaction.
+        transactionService.deleteTransaction(
+                tenantId,
+                transactionId
+        );
+    }
+
+    // ========================================
+    // EXTRAIRE LE TENANT DEPUIS LE JWT
+    // ========================================
+
     private UUID extractTenantId(Jwt jwt) {
 
         String tenantId = jwt.getClaimAsString("tenantId");
@@ -80,7 +140,10 @@ public class TransactionController {
         return UUID.fromString(tenantId);
     }
 
-    // Transformer l'entité en réponse API.
+    // ========================================
+    // TRANSFORMER L'ENTITÉ EN DTO
+    // ========================================
+
     private TransactionResponse toResponse(
             FinancialTransaction transaction) {
 
@@ -97,8 +160,10 @@ public class TransactionController {
         );
     }
 
+    // ========================================
+    // RÉCUPÉRER LES TRANSACTIONS
+    // ========================================
 
-    // Récupérer les transactions du tenant connecté.
     @GetMapping
     @PreAuthorize("hasAnyRole('OWNER', 'ADMIN', 'USER')")
     public List<TransactionResponse> getTransactions(
@@ -113,5 +178,4 @@ public class TransactionController {
                 .map(this::toResponse)
                 .toList();
     }
-
 }

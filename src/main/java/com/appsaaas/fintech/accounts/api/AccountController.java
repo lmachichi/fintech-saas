@@ -1,22 +1,19 @@
 
 package com.appsaaas.fintech.accounts.api;
 
-// DTO pour créer un compte.
+// DTOs.
 import com.appsaaas.fintech.accounts.api.dto.CreateAccountRequest;
-
-// DTO pour retourner les informations du compte.
+import com.appsaaas.fintech.accounts.api.dto.UpdateAccountRequest;
 import com.appsaaas.fintech.accounts.api.dto.AccountResponse;
 
-// Service métier.
+// Service.
 import com.appsaaas.fintech.accounts.application.AccountService;
 
-// Entité Account.
+// Entité.
 import com.appsaaas.fintech.accounts.domain.Account;
 
-// UUID.
+// Java.
 import java.util.UUID;
-
-// Liste.
 import java.util.List;
 
 // Spring MVC.
@@ -51,17 +48,12 @@ public class AccountController {
     @PostMapping
     @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
     public ResponseEntity<AccountResponse> createAccount(
-
             @Valid @RequestBody CreateAccountRequest request,
-
             @AuthenticationPrincipal Jwt jwt
-
     ) {
 
-        // Récupérer le Tenant depuis le JWT.
         UUID tenantId = extractTenantId(jwt);
 
-        // Appeler le Service pour créer le compte.
         Account account = accountService.createAccount(
                 tenantId,
                 request.name(),
@@ -70,35 +62,26 @@ public class AccountController {
                 request.initialBalance()
         );
 
-        // Transformer l'entité en DTO.
-        AccountResponse response = toResponse(account);
-
-        // Retourner HTTP 201 CREATED.
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(response);
+                .body(toResponse(account));
     }
 
     // ======================================================
-    // 2. LISTER LES COMPTES DU TENANT CONNECTÉ
+    // 2. LISTER LES COMPTES
     // ======================================================
 
     @GetMapping
     @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
     public ResponseEntity<List<AccountResponse>> getAccounts(
-
             @AuthenticationPrincipal Jwt jwt
-
     ) {
 
-        // Récupérer le Tenant depuis le JWT.
         UUID tenantId = extractTenantId(jwt);
 
-        // Récupérer uniquement les comptes de ce Tenant.
         List<Account> accounts =
                 accountService.getAccounts(tenantId);
 
-        // Transformer les entités en DTO.
         List<AccountResponse> response = accounts.stream()
                 .map(this::toResponse)
                 .toList();
@@ -107,25 +90,95 @@ public class AccountController {
     }
 
     // ======================================================
-    // 3. EXTRAIRE LE TENANT ID DU JWT
+    // 3. MODIFIER UN COMPTE
+    // ======================================================
+
+    @PutMapping("/{accountId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public ResponseEntity<AccountResponse> updateAccount(
+            @PathVariable UUID accountId,
+            @Valid @RequestBody UpdateAccountRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Account account = accountService.updateAccount(
+                tenantId,
+                accountId,
+                request.name()
+        );
+
+        return ResponseEntity.ok(toResponse(account));
+    }
+
+    // ======================================================
+    // 4. DÉSACTIVER UN COMPTE
+    // ======================================================
+
+    @PatchMapping("/{accountId}/deactivate")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public ResponseEntity<AccountResponse> deactivateAccount(
+            @PathVariable UUID accountId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Account account = accountService.deactivateAccount(
+                tenantId,
+                accountId
+        );
+
+        return ResponseEntity.ok(toResponse(account));
+    }
+
+    // ======================================================
+    // 5. RÉACTIVER UN COMPTE
+    // ======================================================
+
+    @PatchMapping("/{accountId}/activate")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public ResponseEntity<AccountResponse> activateAccount(
+            @PathVariable UUID accountId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Account account = accountService.activateAccount(
+                tenantId,
+                accountId
+        );
+
+        return ResponseEntity.ok(toResponse(account));
+    }
+
+    // ======================================================
+    // 6. EXTRAIRE LE TENANT ID DU JWT
     // ======================================================
 
     private UUID extractTenantId(Jwt jwt) {
 
         String tenantIdClaim = jwt.getClaimAsString("tenantId");
 
-        // Refuser l'accès si le JWT ne possède pas de Tenant.
         if (tenantIdClaim == null || tenantIdClaim.isBlank()) {
             throw new AccessDeniedException(
                     "Accès refusé : aucun Tenant associé à cet utilisateur"
             );
         }
 
-        return UUID.fromString(tenantIdClaim);
+        try {
+            return UUID.fromString(tenantIdClaim);
+        } catch (IllegalArgumentException exception) {
+            throw new AccessDeniedException(
+                    "Accès refusé : Tenant ID invalide"
+            );
+        }
     }
 
     // ======================================================
-    // 4. TRANSFORMER ACCOUNT EN ACCOUNTRESPONSE
+    // 7. TRANSFORMER ACCOUNT EN ACCOUNTRESPONSE
     // ======================================================
 
     private AccountResponse toResponse(Account account) {

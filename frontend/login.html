@@ -1,61 +1,193 @@
 
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Connexion à FINTECH">
-    <title>Connexion | FINTECH</title>
+    <meta name="description" content="FINTECH - Gérez vos finances personnelles simplement et intelligemment.">
+
+    <title>FINTECH | Gérez vos finances intelligemment</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/login.css">
 </head>
-<body>
 
-<main class="login-container">
+<body class="landing-page">
 
-    <section class="login-card">
+<header class="landing-header">
 
-        <div class="login-header">
-            <h1>FINTECH</h1>
-            <p>Connectez-vous à votre espace financier</p>
+    <a href="#" class="landing-brand">
+        <span class="brand-symbol">F</span>
+        <span>FINTECH</span>
+    </a>
+
+    <div class="header-actions">
+        <span class="header-tagline">Votre espace financier intelligent</span>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activer le mode sombre">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </div>
+
+</header>
+
+<main class="landing-main">
+
+    <!-- Présentation de FINTECH -->
+    <section class="hero-section">
+
+        <div class="hero-badge">
+            <span class="status-dot"></span>
+            Votre gestion financière, simplifiée
         </div>
 
-        <form id="loginForm">
+        <h1>
+            Prenez le contrôle de vos
+            <span>finances.</span>
+        </h1>
 
-            <div class="form-group">
-                <label for="email">Adresse e-mail</label>
-                <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="exemple@email.com"
-                        required
-                >
+        <p class="hero-description">
+            FINTECH vous accompagne dans la gestion de votre argent.
+            Suivez vos revenus, maîtrisez vos dépenses et prenez
+            de meilleures décisions financières depuis une seule plateforme.
+        </p>
+
+        <div class="hero-features">
+
+            <div class="feature-item">
+                <div class="feature-icon">↗</div>
+                <div>
+                    <h3>Suivez vos revenus</h3>
+                    <p>Visualisez vos entrées d'argent et leur évolution.</p>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Votre mot de passe"
-                        required
-                >
+            <div class="feature-item">
+                <div class="feature-icon">⌁</div>
+                <div>
+                    <h3>Maîtrisez vos dépenses</h3>
+                    <p>Analysez vos dépenses et gardez le contrôle.</p>
+                </div>
             </div>
 
-            <button type="submit" id="loginButton">
-                Se connecter
-            </button>
+            <div class="feature-item">
+                <div class="feature-icon">◷</div>
+                <div>
+                    <h3>Planifiez votre budget</h3>
+                    <p>Définissez vos objectifs et suivez votre progression.</p>
+                </div>
+            </div>
 
-            <p id="loginError" role="alert"></p>
+        </div>
 
-        </form>
+        <div class="hero-trust">
+            <span class="trust-icon">🔒</span>
+            <span>Un espace personnel conçu pour protéger vos données financières.</span>
+        </div>
+
+    </section>
+
+    <!-- Connexion -->
+    <section class="login-section">
+
+        <div class="login-card">
+
+            <div class="login-header">
+                <div class="login-icon">👋</div>
+
+                <h2>Bon retour parmi nous !</h2>
+
+                <p>Connectez-vous pour accéder à votre espace financier.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            autocomplete="email"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                    >
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Se connecter
+                    <span>→</span>
+                </button>
+
+                <p id="loginError" role="alert"></p>
+
+            </form>
+
+            <div class="login-security">
+                <span>🔐</span>
+                <span>Connexion sécurisée à votre compte</span>
+            </div>
+
+        </div>
+
+        <p class="login-footer">
+            En utilisant FINTECH, vous accédez à votre espace financier personnel.
+        </p>
 
     </section>
 
 </main>
+
+<footer class="landing-footer">
+    <p>© 2026 FINTECH. Tous droits réservés.</p>
+    <p>Votre argent. Votre vision. Votre contrôle.</p>
+</footer>
+
 <script src="assets/js/api.js"></script>
 <script src="assets/js/auth.js"></script>
+
+<script>
+    // Gestion du thème clair / sombre
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const html = document.documentElement;
+
+    function applyTheme(theme) {
+        html.setAttribute("data-theme", theme);
+
+        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"
+        );
+
+        localStorage.setItem("theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = html.getAttribute("data-theme");
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+</script>
+
 </body>
 </html>

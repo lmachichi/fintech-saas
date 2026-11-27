@@ -2,8 +2,19 @@
 // CONFIGURATION DE L'API
 // ========================================
 
+// Détection automatique de l'environnement.
+
+//const API_BASE_URL = window.location.hostname === "localhost"
+//|| window.location.hostname === "127.0.0.1"
+//    ? "http://localhost:8080/api"
+//    : "https://fintech-api-l2bh.onrender.com/api";
+
+
 // Adresse de base du backend Spring Boot
-const API_BASE_URL = "https://fintech-api-l2bh.onrender.com/api";
+//const API_BASE_URL = "https://fintech-api-l2bh.onrender.com/api";
+
+// Adresse de base du backend Spring Boot
+const API_BASE_URL = "http://localhost:8080/api";
 
 // ========================================
 // FONCTION PRINCIPALE DE COMMUNICATION

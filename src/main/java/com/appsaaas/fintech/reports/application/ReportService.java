@@ -1,100 +1,151 @@
+
 package com.appsaaas.fintech.reports.application;
 
-import com.appsaaas.fintech.categories.domain.Category;
-import com.appsaaas.fintech.categories.domain.CategoryType;
-import com.appsaaas.fintech.categories.infrastructure.CategoryRepository;
-import com.appsaaas.fintech.reports.api.dto.CashFlowReportResponse;
-import com.appsaaas.fintech.reports.api.dto.ReportCategoryAmount;
-import com.appsaaas.fintech.transactions.domain.TransactionType;
-import com.appsaaas.fintech.transactions.infrastructure.CategoryTransactionTotal;
-import com.appsaaas.fintech.transactions.infrastructure.TransactionRepository;
+import com.appsaaas.fintech.reports.api.dto.ReportResponse;
+import com.appsaaas.fintech.reports.api.dto.ReportCurrencyTotalResponse;
+import com.appsaaas.fintech.reports.api.dto.ReportCategoryTotalResponse;
+import com.appsaaas.fintech.reports.api.dto.ReportMonthlyTotalResponse;
+
+import com.appsaaas.fintech.reports.infrastructure.ReportRepository;
+import com.appsaaas.fintech.accounts.infrastructure.AccountRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.UUID;
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
 public class ReportService {
 
-    private final TransactionRepository transactionRepository;
-    private final CategoryRepository categoryRepository;
+    private final ReportRepository reportRepository;
+    private final AccountRepository accountRepository;
 
     public ReportService(
-            TransactionRepository transactionRepository,
-            CategoryRepository categoryRepository
+            ReportRepository reportRepository,
+            AccountRepository accountRepository
     ) {
-        this.transactionRepository = transactionRepository;
-        this.categoryRepository = categoryRepository;
+        this.reportRepository = reportRepository;
+        this.accountRepository = accountRepository;
     }
 
-    public CashFlowReportResponse getCashFlowReport(
+    // ========================================
+    // GÉNÉRER LE RAPPORT FINANCIER
+    // ========================================
+
+    public ReportResponse generateReport(
             UUID tenantId,
+            UUID accountId,
             LocalDate startDate,
             LocalDate endDate
     ) {
-        if (startDate == null || endDate == null || endDate.isBefore(startDate)) {
-            throw new IllegalArgumentException(
-                    "End date must be on or after start date");
+
+        validateDates(startDate, endDate);
+
+        // Vérifier que le compte appartient au tenant.
+        if (accountId != null) {
+
+            accountRepository.findByIdAndTenant_Id(
+                    accountId,
+                    tenantId
+            ).orElseThrow(() ->
+                    new IllegalArgumentException("Account not found")
+            );
         }
 
-        // La borne de fin est exclusive dans les requêtes, donc on ajoute un jour.
+        // La date de fin est exclusive dans les requêtes JPQL.
+        // On ajoute donc un jour pour inclure toute la journée demandée.
         LocalDate exclusiveEndDate = endDate.plusDays(1);
-        BigDecimal totalIncome = transactionRepository
-                .sumByTenantAndTypeAndTransactionDateRange(
-                        tenantId, TransactionType.INCOME, startDate, exclusiveEndDate);
-        BigDecimal totalExpenses = transactionRepository
-                .sumByTenantAndTypeAndTransactionDateRange(
-                        tenantId, TransactionType.EXPENSE, startDate, exclusiveEndDate);
 
-        List<CategoryTransactionTotal> totals = transactionRepository
-                .sumByTenantAndTransactionDateRangeGroupByCategoryAndType(
-                        tenantId, startDate, exclusiveEndDate);
-        Map<UUID, BigDecimal> incomeTotals = new HashMap<>();
-        Map<UUID, BigDecimal> expenseTotals = new HashMap<>();
-        for (CategoryTransactionTotal total : totals) {
-            Map<UUID, BigDecimal> destination = total.getType() == TransactionType.INCOME
-                    ? incomeTotals
-                    : expenseTotals;
-            destination.put(total.getCategoryId(), total.getTotalAmount());
+        // ========================================
+        // 1. TOTAUX PAR DEVISE ET TYPE
+        // ========================================
+
+        List<ReportCurrencyTotalResponse> totals =
+                reportRepository.getReportTotalsByCurrency(
+                                tenantId,
+                                accountId,
+                                startDate,
+                                exclusiveEndDate
+                        )
+                        .stream()
+                        .map(item -> new ReportCurrencyTotalResponse(
+                                item.getCurrency(),
+                                item.getType(),
+                                item.getTotalAmount()
+                        ))
+                        .toList();
+
+        // ========================================
+        // 2. TOTAUX PAR CATÉGORIE, DEVISE ET TYPE
+        // ========================================
+
+        List<ReportCategoryTotalResponse> categories =
+                reportRepository.getReportTotalsByCategory(
+                                tenantId,
+                                accountId,
+                                startDate,
+                                exclusiveEndDate
+                        )
+                        .stream()
+                        .map(item -> new ReportCategoryTotalResponse(
+                                item.getCategoryId(),
+                                item.getCategoryName(),
+                                item.getType(),
+                                item.getCurrency(),
+                                item.getTotalAmount()
+                        ))
+                        .toList();
+
+        // ========================================
+        // 3. TOTAUX MENSUELS PAR DEVISE ET TYPE
+        // ========================================
+
+        List<ReportMonthlyTotalResponse> monthly =
+                reportRepository.getReportMonthlyTotals(
+                                tenantId,
+                                accountId,
+                                startDate,
+                                exclusiveEndDate
+                        )
+                        .stream()
+                        .map(item -> new ReportMonthlyTotalResponse(
+                                item.getYear(),
+                                item.getMonth(),
+                                item.getCurrency(),
+                                item.getType(),
+                                item.getTotalAmount()
+                        ))
+                        .toList();
+
+        return new ReportResponse(
+                totals,
+                categories,
+                monthly
+        );
+    }
+
+    // ========================================
+    // VALIDATION DES DATES
+    // ========================================
+
+    private void validateDates(
+            LocalDate startDate,
+            LocalDate endDate
+    ) {
+
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException(
+                    "Start date and end date are required"
+            );
         }
 
-        List<Category> categories = new ArrayList<>(
-                categoryRepository.findAllByTenantIsNull());
-        categories.addAll(categoryRepository.findAllByTenant_Id(tenantId));
-        categories.sort(Comparator.comparing(
-                Category::getName, String.CASE_INSENSITIVE_ORDER));
-
-        List<ReportCategoryAmount> incomeByCategory = categories.stream()
-                .filter(category -> category.getType() == CategoryType.INCOME)
-                .map(category -> new ReportCategoryAmount(
-                        category.getId(),
-                        category.getName(),
-                        incomeTotals.getOrDefault(category.getId(), BigDecimal.ZERO)))
-                .toList();
-        List<ReportCategoryAmount> expensesByCategory = categories.stream()
-                .filter(category -> category.getType() == CategoryType.EXPENSE)
-                .map(category -> new ReportCategoryAmount(
-                        category.getId(),
-                        category.getName(),
-                        expenseTotals.getOrDefault(category.getId(), BigDecimal.ZERO)))
-                .toList();
-
-        return new CashFlowReportResponse(
-                startDate,
-                endDate,
-                totalIncome,
-                totalExpenses,
-                totalIncome.subtract(totalExpenses),
-                incomeByCategory,
-                expensesByCategory
-        );
+        if (startDate.isAfter(endDate)) {
+            throw new IllegalArgumentException(
+                    "Start date must be on or before end date"
+            );
+        }
     }
 }

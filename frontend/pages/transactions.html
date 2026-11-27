@@ -26,18 +26,15 @@
     <!-- CSS global -->
     <link rel="stylesheet" href="../assets/css/style.css">
 
-    <!-- CSS Dashboard -->
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
-
+    <!-- CSS Transactions -->
+    <link rel="stylesheet" href="../assets/css/transactions.css">
 </head>
 
 <body>
 
 <div class="app-layout">
-    <!-- ========================================
-         SIDEBAR
-    ========================================= -->
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="sidebar-brand">
@@ -89,11 +86,8 @@
     </aside>
 
 
-    <!-- ========================================
-         MAIN CONTENT
-    ========================================= -->
-
-    <main class="main-content">
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content transactions-page">
 
         <!-- HEADER -->
         <header class="main-header">
@@ -122,7 +116,6 @@
                     </div>
 
                     <div class="user-info">
-
                         <span class="user-name" id="userName">
                             Utilisateur
                         </span>
@@ -130,7 +123,6 @@
                         <span class="user-role">
                             Account Owner
                         </span>
-
                     </div>
 
                 </div>
@@ -140,205 +132,208 @@
         </header>
 
 
-        <!-- ========================================
-             CREATE TRANSACTION
-        ========================================= -->
+        <!-- FORMULAIRE DE TRANSACTION -->
+        <section class="transaction-form-section">
 
-        <section class="recent-transactions">
-
-            <article class="card">
+            <article class="card transaction-card">
 
                 <div class="card-header">
 
                     <div>
-
-                        <h2 class="card-title">
+                        <h2 class="card-title" id="transactionFormTitle">
                             Nouvelle transaction
                         </h2>
 
-                        <p>
+                        <p class="card-subtitle">
                             Enregistrez un revenu ou une dépense.
                         </p>
-
                     </div>
 
                 </div>
 
-
-                <div class="card-body p-3">
+                <div class="card-body">
 
                     <form id="transactionForm">
 
-                        <!-- Type -->
-                        <div class="mb-3">
+                        <div class="row">
 
-                            <label
-                                    for="transactionType"
-                                    class="form-label"
-                            >
-                                Type de transaction
-                            </label>
+                            <!-- Type -->
+                            <div class="col-md-6 mb-3">
 
-                            <select
-                                    id="transactionType"
-                                    class="form-select"
-                                    required
-                            >
-                                <option value="">
-                                    Sélectionner un type
-                                </option>
+                                <label
+                                        for="transactionType"
+                                        class="form-label"
+                                >
+                                    Type
+                                </label>
 
-                                <option value="INCOME">
-                                    Revenu
-                                </option>
+                                <select
+                                        id="transactionType"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner un type
+                                    </option>
 
-                                <option value="EXPENSE">
-                                    Dépense
-                                </option>
+                                    <option value="INCOME">
+                                        Revenu
+                                    </option>
 
-                            </select>
+                                    <option value="EXPENSE">
+                                        Dépense
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Compte -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionAccount"
+                                        class="form-label"
+                                >
+                                    Compte
+                                </label>
+
+                                <select
+                                        id="transactionAccount"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner un compte
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Catégorie -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionCategory"
+                                        class="form-label"
+                                >
+                                    Catégorie
+                                </label>
+
+                                <select
+                                        id="transactionCategory"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner une catégorie
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Montant -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionAmount"
+                                        class="form-label"
+                                >
+                                    Montant
+                                </label>
+
+                                <input
+                                        type="number"
+                                        id="transactionAmount"
+                                        class="form-control"
+                                        min="0.01"
+                                        step="0.01"
+                                        placeholder="0,00"
+                                        required
+                                >
+
+                            </div>
+
+
+                            <!-- Description -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionDescription"
+                                        class="form-label"
+                                >
+                                    Description
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="transactionDescription"
+                                        class="form-control"
+                                        maxlength="255"
+                                        placeholder="Description de la transaction"
+                                >
+
+                            </div>
+
+
+                            <!-- Date -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionDate"
+                                        class="form-label"
+                                >
+                                    Date
+                                </label>
+
+                                <input
+                                        type="date"
+                                        id="transactionDate"
+                                        class="form-control"
+                                        required
+                                >
+
+                            </div>
 
                         </div>
 
 
-                        <!-- Account -->
-                        <div class="mb-3">
-
-                            <label
-                                    for="transactionAccount"
-                                    class="form-label"
-                            >
-                                Compte
-                            </label>
-
-                            <select
-                                    id="transactionAccount"
-                                    class="form-select"
-                                    required
-                            >
-
-                                <option value="">
-                                    Sélectionner un compte
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Category -->
-                        <div class="mb-3">
-
-                            <label
-                                    for="transactionCategory"
-                                    class="form-label"
-                            >
-                                Catégorie
-                            </label>
-
-                            <select
-                                    id="transactionCategory"
-                                    class="form-select"
-                                    required
-                            >
-
-                                <option value="">
-                                    Sélectionner une catégorie
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Amount -->
-                        <div class="mb-3">
-
-                            <label
-                                    for="transactionAmount"
-                                    class="form-label"
-                            >
-                                Montant
-                            </label>
-
-                            <input
-                                    type="number"
-                                    id="transactionAmount"
-                                    class="form-control"
-                                    placeholder="Exemple : 100.00"
-                                    min="0.01"
-                                    step="0.01"
-                                    required
-                            >
-
-                        </div>
-
-
-                        <!-- Description -->
-                        <div class="mb-3">
-
-                            <label
-                                    for="transactionDescription"
-                                    class="form-label"
-                            >
-                                Description
-                            </label>
-
-                            <input
-                                    type="text"
-                                    id="transactionDescription"
-                                    class="form-control"
-                                    placeholder="Exemple : Salaire mensuel"
-                                    maxlength="255"
-                            >
-
-                        </div>
-
-
-                        <!-- Date -->
-                        <div class="mb-3">
-
-                            <label
-                                    for="transactionDate"
-                                    class="form-label"
-                            >
-                                Date de transaction
-                            </label>
-
-                            <input
-                                    type="date"
-                                    id="transactionDate"
-                                    class="form-control"
-                                    required
-                            >
-
-                        </div>
-
-
-                        <!-- Error Message -->
+                        <!-- Messages -->
                         <div
                                 id="transactionError"
-                                class="text-danger mb-3"
+                                class="transaction-message transaction-error"
                                 role="alert"
                         ></div>
 
-
-                        <!-- Success Message -->
                         <div
                                 id="transactionSuccess"
-                                class="text-success mb-3"
+                                class="transaction-message transaction-success"
                                 role="status"
                         ></div>
 
 
-                        <!-- Submit -->
-                        <button
-                                type="submit"
-                                id="saveTransactionButton"
-                                class="btn btn-primary"
-                        >
-                            Enregistrer la transaction
-                        </button>
+                        <!-- Boutons -->
+                        <div class="transaction-form-actions">
+
+                            <button
+                                    type="submit"
+                                    id="saveTransactionButton"
+                                    class="btn btn-primary"
+                            >
+                                Enregistrer la transaction
+                            </button>
+
+                            <button
+                                    type="button"
+                                    id="cancelEditButton"
+                                    class="btn btn-secondary d-none"
+                            >
+                                Annuler
+                            </button>
+
+                        </div>
 
                     </form>
 
@@ -349,58 +344,56 @@
         </section>
 
 
-        <!-- ========================================
-             TRANSACTION LIST
-        ========================================= -->
+        <!-- HISTORIQUE -->
+        <section class="transactions-history">
 
-        <section class="recent-transactions mt-4">
-
-            <article class="card">
+            <article class="card transaction-card">
 
                 <div class="card-header">
 
                     <div>
-
                         <h2 class="card-title">
                             Historique des transactions
                         </h2>
 
-                        <p>
-                            Toutes vos opérations financières.
+                        <p class="card-subtitle">
+                            Consultez et gérez toutes vos opérations financières.
                         </p>
-
                     </div>
 
                 </div>
 
+                <div class="card-body">
 
-                <div class="table-container">
+                    <div class="table-container">
 
-                    <table class="table">
+                        <table class="table table-hover align-middle">
 
-                        <thead>
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Compte</th>
+                                <th>Catégorie</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
 
-                        <tr>
-                            <th>Date</th>
-                            <th>Description</th>
-                            <th>Catégorie</th>
-                            <th>Type</th>
-                            <th>Montant</th>
-                        </tr>
+                            <tbody id="transactionsList">
 
-                        </thead>
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    Chargement des transactions...
+                                </td>
+                            </tr>
 
-                        <tbody id="transactionsList">
+                            </tbody>
 
-                        <tr>
-                            <td colspan="5">
-                                Chargement des transactions...
-                            </td>
-                        </tr>
+                        </table>
 
-                        </tbody>
-
-                    </table>
+                    </div>
 
                 </div>
 
@@ -413,16 +406,14 @@
 </div>
 
 
-<!-- ========================================
-     JAVASCRIPT
-========================================= -->
+<!-- SCRIPTS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 <script src="../assets/js/api.js"></script>
 <script src="../assets/js/auth.js"></script>
 <script src="../assets/js/app.js"></script>
-<script src="../assets/js/transactions.js"></script>
+<script src="../assets/js/transactions.js?v=2"></script>
 
 </body>
 </html>

@@ -1,30 +1,33 @@
 
 package com.appsaaas.fintech.common.config;
 
-// Configuration Spring.
+// Configuration Spring
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-// Configuration HTTP.
+// Configuration HTTP
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 
-// Méthodes HTTP.
+// Méthodes HTTP
 import org.springframework.http.HttpMethod;
 
-// Gestion des sessions.
+// Gestion des sessions
 import org.springframework.security.config.http.SessionCreationPolicy;
 
-// Chaîne de filtres.
+// Chaîne de filtres
 import org.springframework.security.web.SecurityFilterChain;
 
+// Sécurité par rôles
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+
+// Configuration CORS
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import java.util.List;
 
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -38,46 +41,43 @@ public class SecurityConfig {
         // Activation de CORS
         http.cors(Customizer.withDefaults());
 
-        // Règles d'accès aux endpoints.
+        // Règles d'accès aux endpoints
         http.authorizeHttpRequests(authorize -> authorize
 
-                // Swagger UI and its OpenAPI document are public; API calls still require JWT.
+                // Swagger public
                 .requestMatchers(
                         "/swagger-ui/**",
                         "/swagger-ui.html",
                         "/v3/api-docs/**"
                 ).permitAll()
 
-                // Connexion publique.
+                // Connexion publique
                 .requestMatchers("/api/auth/login").permitAll()
 
-                // Création d'un tenant publique.
+                // Création d'un tenant publique
                 .requestMatchers(
                         HttpMethod.POST,
                         "/api/tenants"
                 ).permitAll()
 
-                // Toutes les autres routes nécessitent
-                // une authentification valide.
+                // Route d'erreur publique
                 .requestMatchers("/error").permitAll()
 
+                // Toutes les autres routes nécessitent une authentification
                 .anyRequest().authenticated()
         );
 
-        // Application sans session HTTP.
+        // Application sans session HTTP
         http.sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         );
 
-        // Désactivation CSRF pour notre API Bearer JWT.
+        // Désactivation CSRF pour l'API Bearer JWT
         http.csrf(csrf -> csrf.disable());
 
-        // Configuration de l'authentification JWT.
+        // Configuration de l'authentification JWT
         http.oauth2ResourceServer(oauth2 -> oauth2
-
                 .jwt(jwt -> jwt
-
-                        // Utilise notre convertisseur personnalisé.
                         .jwtAuthenticationConverter(
                                 new com.appsaaas.fintech.common.config.JwtAuthenticationConverter()
                         )
@@ -103,6 +103,7 @@ public class SecurityConfig {
                 "GET",
                 "POST",
                 "PUT",
+                "PATCH",  // IMPORTANT : nécessaire pour activer/désactiver
                 "DELETE",
                 "OPTIONS"
         ));
@@ -113,10 +114,10 @@ public class SecurityConfig {
                 "Content-Type"
         ));
 
-        // Autoriser les en-têtes d'authentification JWT
+        // Pas de cookies cross-origin
         configuration.setAllowCredentials(false);
 
-        // Appliquer la configuration à toutes les routes
+        // Application à toutes les routes
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 

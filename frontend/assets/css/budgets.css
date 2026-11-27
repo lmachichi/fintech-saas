@@ -1,0 +1,378 @@
+    /* =========================================
+       BUDGETS - PAGE SPECIFIC STYLES
+    ========================================= */
+
+    /* PAGE */
+
+.budgets-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.budgets-intro {
+    margin-bottom: 22px;
+}
+
+.budgets-section-title {
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 650;
+    margin: 0;
+}
+
+.budgets-section-description {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    margin: 6px 0 0;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.budget-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.budget-stat-card {
+    min-width: 0;
+}
+
+.budget-stat-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.budget-stat-label {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.budget-stat-value {
+    color: var(--color-text);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-stat-description {
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    margin: 8px 0 0;
+}
+
+.expense-value {
+    color: var(--color-danger);
+}
+
+.income-value {
+    color: var(--color-success);
+}
+
+.budget-stat-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 1.25rem;
+}
+
+.total-icon {
+    color: var(--color-primary);
+    background: var(--color-surface-secondary);
+}
+
+.limits-icon {
+    color: var(--color-primary);
+    background: var(--color-surface-secondary);
+}
+
+.expense-icon {
+    color: var(--color-danger);
+    background: rgba(220, 38, 38, 0.12);
+}
+
+.remaining-icon {
+    color: var(--color-success);
+    background: rgba(22, 163, 74, 0.12);
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.budget-form-card {
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.budget-card-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.budget-card-body {
+    padding: 24px;
+}
+
+.budget-card-body .form-group {
+    margin-bottom: 8px;
+}
+
+.budget-card-body .form-label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.budget-card-body .form-control {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.budget-card-body .form-control::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
+.budget-card-body .form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.budget-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#budgetError:empty,
+#budgetSuccess:empty {
+    display: none;
+}
+
+/* =========================================
+   BUDGET LIST
+========================================= */
+
+.budgets-list-card {
+    overflow: hidden;
+}
+
+.budgets-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.budget-month-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 190px;
+}
+
+.budget-month-filter label {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.budget-month-filter .form-control {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.budgets-table-container {
+    padding: 8px 24px 20px;
+}
+
+.budgets-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--color-text);
+    vertical-align: middle;
+}
+
+.budgets-table thead th {
+    color: var(--color-text-secondary);
+    background: transparent;
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.budgets-table tbody td {
+    color: var(--color-text);
+    background: transparent;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.budgets-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.budgets-table tbody tr:hover td {
+    background: var(--color-surface-secondary);
+}
+
+.budgets-table .text-muted {
+    color: var(--color-text-secondary) !important;
+}
+
+.budget-loading {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Progression générée par budgets.js */
+
+.budgets-table .progress {
+    min-width: 90px;
+    height: 8px;
+    background-color: var(--color-surface-secondary);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.budgets-table .progress-bar {
+    border-radius: 20px;
+}
+
+/* Badges générés par budgets.js */
+
+.budgets-table .badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+/* Actions générées par budgets.js */
+
+.budgets-table .btn {
+    white-space: nowrap;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .budget-card-body .form-control,
+[data-theme="dark"] .budget-month-filter .form-control {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .budgets-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--color-text);
+    --bs-table-hover-bg: var(--color-surface-secondary);
+    --bs-table-hover-color: var(--color-text);
+    --bs-table-border-color: var(--color-border);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .budget-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .budgets-page {
+        padding: 22px;
+    }
+
+    .budgets-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .budget-month-filter {
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .budgets-page {
+        padding: 18px;
+    }
+
+    .budget-statistics {
+        gap: 14px;
+    }
+
+    .budget-card-header,
+    .budget-card-body,
+    .budgets-list-header {
+        padding: 18px;
+    }
+
+    .budgets-table-container {
+        padding: 8px 14px 16px;
+    }
+
+    .budget-form-actions {
+        flex-direction: column;
+    }
+
+    .budget-form-actions .btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .budgets-page {
+        padding: 14px;
+    }
+
+    .budget-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-stat-value {
+        font-size: 1.4rem;
+    }
+
+}

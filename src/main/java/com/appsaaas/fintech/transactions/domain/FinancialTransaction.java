@@ -1,12 +1,14 @@
+
 package com.appsaaas.fintech.transactions.domain;
 
-// Importations JPA
+// Importations JPA.
 import jakarta.persistence.*;
+
 import com.appsaaas.fintech.tenants.domain.Tenant;
 import com.appsaaas.fintech.accounts.domain.Account;
 import com.appsaaas.fintech.categories.domain.Category;
 
-// Importations Java
+// Importations Java.
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -82,7 +84,24 @@ public class FinancialTransaction {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Getters
+    // Modifier les informations d'une transaction existante.
+    public void update(
+            Account account,
+            Category category,
+            TransactionType type,
+            BigDecimal amount,
+            String description,
+            LocalDate transactionDate) {
+
+        this.account = account;
+        this.category = category;
+        this.type = type;
+        this.amount = amount;
+        this.description = description;
+        this.transactionDate = transactionDate;
+    }
+
+    // Getters.
     public UUID getId() {
         return id;
     }

@@ -1,12 +1,10 @@
 
 package com.appsaaas.fintech.accounts.domain;
 
-// JPA : annotations pour transformer cette classe
-// en table dans la base de données.
+// JPA : annotations pour transformer cette classe en table.
 import jakarta.persistence.*;
 
-// BigDecimal : représente les montants financiers
-// avec une précision adaptée à l'argent.
+// BigDecimal : représente les montants financiers.
 import java.math.BigDecimal;
 
 // UUID : identifiant unique du compte.
@@ -32,33 +30,33 @@ public class Account {
     @JoinColumn(name = "tenant_id", nullable = false)
     private Tenant tenant;
 
-    // Nom du compte : par exemple "Compte principal".
+    // Nom du compte.
     @Column(nullable = false, length = 100)
     private String name;
 
-    // Type du compte : BANK, CASH, SAVINGS ou CREDIT_CARD.
+    // Type du compte.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private AccountType type;
 
-    // Devise : par exemple BRL, EUR ou USD.
+    // Devise : BRL, EUR, USD...
     @Column(nullable = false, length = 3)
     private String currency;
 
-    // Solde initial au moment de la création.
+    // Solde initial.
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal initialBalance;
 
-    // Solde actuel, qui évoluera avec les opérations financières.
+    // Solde actuel.
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal currentBalance;
 
-    // État du compte : ACTIVE ou INACTIVE.
+    // État du compte.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private AccountStatus status = AccountStatus.ACTIVE;
 
-    // Date de création du compte.
+    // Date de création.
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -84,17 +82,71 @@ public class Account {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Ajouter un revenu au solde du compte.
+    // Modifier le nom du compte.
+    public void updateName(String name) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Account name is required"
+            );
+        }
+
+        if (name.trim().length() > 100) {
+            throw new IllegalArgumentException(
+                    "Account name must not exceed 100 characters"
+            );
+        }
+
+        this.name = name.trim();
+    }
+
+    // Désactiver le compte.
+    public void deactivate() {
+        this.status = AccountStatus.INACTIVE;
+    }
+
+    // Réactiver le compte.
+    public void activate() {
+        this.status = AccountStatus.ACTIVE;
+    }
+
+    // Ajouter un revenu au solde.
     public void addIncome(BigDecimal amount) {
+        validateAmount(amount);
         this.currentBalance = this.currentBalance.add(amount);
     }
 
     // Enregistrer une dépense sur le compte.
     public void addExpense(BigDecimal amount) {
+        validateAmount(amount);
         this.currentBalance = this.currentBalance.subtract(amount);
     }
 
-    // Getters : permettent de lire les informations.
+    // Annuler l'effet d'un ancien revenu.
+    public void reverseIncome(BigDecimal amount) {
+        validateAmount(amount);
+        this.currentBalance = this.currentBalance.subtract(amount);
+    }
+
+    // Annuler l'effet d'une ancienne dépense.
+    public void reverseExpense(BigDecimal amount) {
+        validateAmount(amount);
+        this.currentBalance = this.currentBalance.add(amount);
+    }
+
+    // Vérifier qu'un montant est strictement positif.
+    private void validateAmount(BigDecimal amount) {
+
+        if (amount == null ||
+                amount.compareTo(BigDecimal.ZERO) <= 0) {
+
+            throw new IllegalArgumentException(
+                    "Amount must be greater than zero"
+            );
+        }
+    }
+
+    // Getters.
     public UUID getId() {
         return id;
     }

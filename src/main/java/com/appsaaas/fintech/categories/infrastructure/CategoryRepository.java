@@ -1,34 +1,28 @@
 
 package com.appsaaas.fintech.categories.infrastructure;
 
-// ==========================================================
-// 1. IMPORTATIONS
-// ==========================================================
-
 import com.appsaaas.fintech.categories.domain.Category;
 import com.appsaaas.fintech.categories.domain.CategoryType;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.Optional;
+import java.util.UUID;
 
-// ==========================================================
-// 2. CATEGORY REPOSITORY
-// ==========================================================
-
-public interface CategoryRepository
-        extends JpaRepository<Category, UUID> {
+/**
+ * Repository responsable de l'accès aux catégories dans MySQL.
+ */
+public interface CategoryRepository extends JpaRepository<Category, UUID> {
 
     // Récupérer toutes les catégories système.
     List<Category> findAllByTenantIsNull();
 
-    // Récupérer les catégories d'un tenant.
+    // Récupérer toutes les catégories personnelles d'un tenant.
     List<Category> findAllByTenant_Id(UUID tenantId);
 
-    // Vérifier si un nom existe déjà pour un tenant
-    // et pour un type donné.
+    // Vérifier si une catégorie personnelle existe déjà
+    // pour un tenant, un nom et un type donnés.
     boolean existsByTenant_IdAndNameIgnoreCaseAndType(
             UUID tenantId,
             String name,
@@ -41,17 +35,12 @@ public interface CategoryRepository
             CategoryType type
     );
 
-
     // Rechercher une catégorie appartenant à un tenant précis.
     Optional<Category> findByIdAndTenant_Id(
             UUID categoryId,
             UUID tenantId
     );
 
-    Optional<Category> findByIdAndTenantIsNull(
-            UUID categoryId
-    );
-
-
-
+    // Rechercher une catégorie système.
+    Optional<Category> findByIdAndTenantIsNull(UUID categoryId);
 }

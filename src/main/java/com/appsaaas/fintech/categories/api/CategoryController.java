@@ -1,48 +1,51 @@
 
 package com.appsaaas.fintech.categories.api;
 
-// ==========================================================
-// 1. IMPORTATIONS
-// ==========================================================
-
+// DTOs.
 import com.appsaaas.fintech.categories.api.dto.CreateCategoryRequest;
+import com.appsaaas.fintech.categories.api.dto.UpdateCategoryRequest;
 import com.appsaaas.fintech.categories.api.dto.CategoryResponse;
 
+// Service et entité.
 import com.appsaaas.fintech.categories.application.CategoryService;
 import com.appsaaas.fintech.categories.domain.Category;
 
+// Validation.
 import jakarta.validation.Valid;
 
+// Spring HTTP.
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+// Spring Security.
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.access.AccessDeniedException;
-
 import org.springframework.security.oauth2.jwt.Jwt;
+
+// Spring Web.
 import org.springframework.web.bind.annotation.*;
 
+// Java.
 import java.util.List;
 import java.util.UUID;
-import com.appsaaas.fintech.categories.api.dto.UpdateCategoryRequest;
 
-// ==========================================================
-// 2. CATEGORY CONTROLLER
-// ==========================================================
-
+/**
+ * Contrôleur REST responsable de la gestion des catégories.
+ */
 @RestController
 @RequestMapping("/api/categories")
 public class CategoryController {
 
-    // Service des catégories.
     private final CategoryService categoryService;
 
-    // Injection du Service.
+    // Injection du service.
     public CategoryController(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 
     // ======================================================
-    // 3. CRÉER UNE CATÉGORIE
+    // 1. CRÉER UNE CATÉGORIE
     // ======================================================
 
     @PostMapping
@@ -53,22 +56,19 @@ public class CategoryController {
             @AuthenticationPrincipal Jwt jwt
     ) {
 
-        // Récupérer le tenantId depuis le JWT.
         UUID tenantId = extractTenantId(jwt);
 
-        // Appeler le Service.
         Category category = categoryService.createCategory(
                 tenantId,
                 request.name(),
                 request.type()
         );
 
-        // Transformer l'entité en DTO.
         return toResponse(category);
     }
 
     // ======================================================
-    // 4. RÉCUPÉRER LES CATÉGORIES
+    // 2. RÉCUPÉRER LES CATÉGORIES
     // ======================================================
 
     @GetMapping
@@ -77,24 +77,115 @@ public class CategoryController {
             @AuthenticationPrincipal Jwt jwt
     ) {
 
-        // Récupérer le tenantId depuis le JWT.
         UUID tenantId = extractTenantId(jwt);
 
-        // Récupérer les catégories.
         List<Category> categories =
                 categoryService.getCategories(tenantId);
 
-        // Transformer les entités en DTO.
         return categories.stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     // ======================================================
-    // 5. EXTRAIRE LE TENANT ID DU JWT
+    // 3. MODIFIER UNE CATÉGORIE
+    // ======================================================
+
+    @PutMapping("/{categoryId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public CategoryResponse updateCategory(
+            @PathVariable UUID categoryId,
+            @Valid @RequestBody UpdateCategoryRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Category category = categoryService.updateCategory(
+                tenantId,
+                categoryId,
+                request.name(),
+                request.type()
+        );
+
+        return toResponse(category);
+    }
+
+    // ======================================================
+    // 4. DÉSACTIVER UNE CATÉGORIE
+    // ======================================================
+
+    @PatchMapping("/{categoryId}/deactivate")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public CategoryResponse deactivateCategory(
+            @PathVariable UUID categoryId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Category category = categoryService.deactivateCategory(
+                tenantId,
+                categoryId
+        );
+
+        return toResponse(category);
+    }
+
+    // ======================================================
+    // 5. RÉACTIVER UNE CATÉGORIE
+    // ======================================================
+
+    @PatchMapping("/{categoryId}/activate")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public CategoryResponse activateCategory(
+            @PathVariable UUID categoryId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        Category category = categoryService.activateCategory(
+                tenantId,
+                categoryId
+        );
+
+        return toResponse(category);
+    }
+
+    // ======================================================
+    // 6. SUPPRIMER UNE CATÉGORIE
+    // ======================================================
+
+    @DeleteMapping("/{categoryId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
+    public ResponseEntity<Void> deleteCategory(
+            @PathVariable UUID categoryId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+
+        UUID tenantId = extractTenantId(jwt);
+
+        categoryService.deleteCategory(
+                tenantId,
+                categoryId
+        );
+
+        // HTTP 204 : suppression effectuée sans contenu.
+        return ResponseEntity.noContent().build();
+    }
+
+    // ======================================================
+    // 7. EXTRAIRE LE TENANT ID DU JWT
     // ======================================================
 
     private UUID extractTenantId(Jwt jwt) {
+
+        if (jwt == null) {
+            throw new AccessDeniedException(
+                    "Authentication required"
+            );
+        }
 
         String tenantId = jwt.getClaimAsString("tenantId");
 
@@ -104,11 +195,17 @@ public class CategoryController {
             );
         }
 
-        return UUID.fromString(tenantId);
+        try {
+            return UUID.fromString(tenantId);
+        } catch (IllegalArgumentException exception) {
+            throw new AccessDeniedException(
+                    "Invalid tenant identifier"
+            );
+        }
     }
 
     // ======================================================
-    // 6. TRANSFORMER CATEGORY EN CATEGORY RESPONSE
+    // 8. TRANSFORMER CATEGORY EN CATEGORY RESPONSE
     // ======================================================
 
     private CategoryResponse toResponse(Category category) {
@@ -121,73 +218,5 @@ public class CategoryController {
                 category.getTenant() == null,
                 category.getCreatedAt()
         );
-    }
-
-
-    // ======================================================
-    // 7. MODIFIER UNE CATÉGORIE
-    // ======================================================
-
-    @PutMapping("/{categoryId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
-    public CategoryResponse updateCategory(
-
-            // Identifiant de la catégorie dans l'URL.
-            @PathVariable UUID categoryId,
-
-            // Nouvelles informations envoyées par Postman.
-            @Valid @RequestBody UpdateCategoryRequest request,
-
-            // JWT de l'utilisateur connecté.
-            @AuthenticationPrincipal Jwt jwt
-    ) {
-
-        // Récupérer le tenantId depuis le JWT.
-        UUID tenantId = extractTenantId(jwt);
-
-        // Appeler le Service.
-        Category category = categoryService.updateCategory(
-                tenantId,
-                categoryId,
-                request.name(),
-                request.type()
-        );
-
-        // Retourner la catégorie modifiée.
-        return toResponse(category);
-    }
-
-    // Désactiver une catégorie.
-    @PatchMapping("/{categoryId}/deactivate")
-    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
-    public CategoryResponse deactivateCategory(
-            @PathVariable UUID categoryId,
-            @AuthenticationPrincipal Jwt jwt) {
-
-        UUID tenantId = extractTenantId(jwt);
-
-        Category category = categoryService.deactivateCategory(
-                tenantId,
-                categoryId
-        );
-
-        return toResponse(category);
-    }
-
-    // Réactiver une catégorie.
-    @PatchMapping("/{categoryId}/activate")
-    @PreAuthorize("hasAnyRole('OWNER', 'ADMIN')")
-    public CategoryResponse activateCategory(
-            @PathVariable UUID categoryId,
-            @AuthenticationPrincipal Jwt jwt) {
-
-        UUID tenantId = extractTenantId(jwt);
-
-        Category category = categoryService.activateCategory(
-                tenantId,
-                categoryId
-        );
-
-        return toResponse(category);
     }
 }
