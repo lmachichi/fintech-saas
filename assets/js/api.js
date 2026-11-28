@@ -2,19 +2,25 @@
 // CONFIGURATION DE L'API
 // ========================================
 
-// Détection automatique de l'environnement.
+/**
+ * Détection automatique de l'environnement.
+ * Local      : Backend Spring Boot sur localhost:8080
+ * Production : Backend Spring Boot sur Render
+ */
+const API_BASE_URL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:8080/api"
+        : "https://fintech-api-l2bh.onrender.com/api";
 
-//const API_BASE_URL = window.location.hostname === "localhost"
-//|| window.location.hostname === "127.0.0.1"
-//    ? "http://localhost:8080/api"
-//    : "https://fintech-api-l2bh.onrender.com/api";
+
 
 
 // Adresse de base du backend Spring Boot
 //const API_BASE_URL = "https://fintech-api-l2bh.onrender.com/api";
 
 // Adresse de base du backend Spring Boot
-const API_BASE_URL = "http://192.168.15.5:8080/api";
+//const API_BASE_URL = "http://192.168.15.5:8080/api";
 
 // ========================================
 // FONCTION PRINCIPALE DE COMMUNICATION
