@@ -76,5 +76,27 @@ if (themeToggle) {
         updateThemeIcon(newTheme);
 
     });
+}
 
+// ========================================
+// PWA - SERVICE WORKER
+// ========================================
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("/service-worker.js")
+            .then(registration => {
+                console.log(
+                    "PWA : Service Worker enregistré",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "PWA : Erreur Service Worker",
+                    error
+                );
+            });
+    });
 }
