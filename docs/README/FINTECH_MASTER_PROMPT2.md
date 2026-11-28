@@ -17,7 +17,7 @@ Je suis débutant/intermédiaire en programmation Java. Je comprends mieux en d�
 Respecte en priorité les versions et bibliothèques déjà présentes dans le dépôt :
 
 - Java 25
-- Spring Boot 4.1.x (vérifier la version exacte dans `pom.xml`)
+- Spring Boot 4.1.x (vérifier la version exacte dans `../../pom.xml`)
 - Maven Wrapper
 - Spring Web
 - Spring Security
@@ -83,7 +83,7 @@ Règles impératives :
 
 La migration initiale actuelle est :
 
-`src/main/resources/db/migration/V1__initial_schema.sql`
+`../../src/main/resources/db/migration/V1__initial_schema.sql`
 
 Tables métier initiales :
 - `tenants`

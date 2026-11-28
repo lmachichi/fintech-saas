@@ -205,7 +205,7 @@ fintech-saas/
                 └── V1__initial_schema.sql
 ```
 
-Les dossiers générés comme `target/`, les fichiers locaux non suivis et les répertoires de l'IDE ne sont pas inclus dans cette arborescence.
+Les dossiers générés comme `../../target`, les fichiers locaux non suivis et les répertoires de l'IDE ne sont pas inclus dans cette arborescence.
 
 ## 5. Modules et fonctionnalités présents
 
@@ -377,11 +377,11 @@ Les identifiants sont stockés en `BINARY(16)`. Les montants utilisent `DECIMAL(
 
 Le dépôt contient actuellement :
 
-- `src/main/resources/db/migration/V1__initial_schema.sql`
+- `../../src/main/resources/db/migration/V1__initial_schema.sql`
 - `spring.jpa.hibernate.ddl-auto=validate` en production : Hibernate valide le schéma, il ne doit pas le créer ou le modifier.
 - Flyway est activé pour la production.
 - Le profil de production utilise des variables d'environnement pour la connexion DB.
-- `render.yaml` et `Dockerfile` définissent le déploiement.
+- `../../render.yaml` et `Dockerfile` définissent le déploiement.
 
 Toute évolution de structure doit être ajoutée dans une nouvelle migration versionnée (par exemple `V2__add_new_feature.sql`). Ne pas modifier une migration déjà appliquée sur une base partagée ou de production.
 

@@ -16,12 +16,10 @@ const htmlElement = document.documentElement;
 const savedTheme = localStorage.getItem("theme");
 
 // Appliquer le thème enregistré.
-// Si aucun thème n'est enregistré, conserver celui du HTML.
-if (savedTheme) {
+// Si aucun thème n'est enregistré, utiliser le thème sombre.
+const initialTheme = savedTheme || "dark";
 
-    htmlElement.setAttribute("data-theme", savedTheme);
-
-}
+htmlElement.setAttribute("data-theme", initialTheme);
 
 
 // ========================================
@@ -48,9 +46,7 @@ function updateThemeIcon(theme) {
 
 
 // Mettre à jour l'icône au chargement.
-updateThemeIcon(
-    htmlElement.getAttribute("data-theme") || "light"
-);
+updateThemeIcon(initialTheme);
 
 
 // ========================================
