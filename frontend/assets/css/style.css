@@ -3,79 +3,77 @@
                               ======================================== */
 
                               /* ========================================
-
-                              1. VARIABLES - THÈME CLAIR
+                                 1. VARIABLES - THÈME SOMBRE PAR DÉFAUT
                               ======================================== */
 
-                          :root {
-                              color-scheme: light;
+                              :root {
+                                  color-scheme: dark;
 
-                              /* Couleurs principales */
-                              --color-primary: #2563eb;
-                              --color-primary-hover: #1d4ed8;
-                              --color-secondary: #64748b;
-                              --color-success: #16a34a;
-                              --color-danger: #dc2626;
-                              --color-warning: #d97706;
-                              --color-info: #0891b2;
+                                  /* Couleurs principales */
+                                  --color-primary: #60a5fa;
+                                  --color-primary-hover: #93c5fd;
+                                  --color-secondary: #94a3b8;
+                                  --color-success: #4ade80;
+                                  --color-danger: #f87171;
+                                  --color-warning: #fbbf24;
+                                  --color-info: #22d3ee;
 
-                              /* Arrière-plans */
-                              --color-background: #f8fafc;
-                              --color-surface: #ffffff;
-                              --color-surface-secondary: #f1f5f9;
+                                  /* Arrière-plans */
+                                  --color-background: #0f172a;
+                                  --color-surface: #1e293b;
+                                  --color-surface-secondary: #334155;
 
-                              /* Textes */
-                              --color-text: #0f172a;
-                              --color-text-secondary: #64748b;
+                                  /* Textes */
+                                  --color-text: #f1f5f9;
+                                  --color-text-secondary: #94a3b8;
 
-                              /* Bordures et ombres */
-                              --color-border: #e2e8f0;
-                              --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+                                  /* Bordures et ombres */
+                                  --color-border: #334155;
+                                  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2);
 
-                              /* Dimensions */
-                              --radius-small: 6px;
-                              --radius-medium: 10px;
-                              --radius-large: 16px;
+                                  /* Dimensions */
+                                  --radius-small: 6px;
+                                  --radius-medium: 10px;
+                                  --radius-large: 16px;
 
-                              /* Espacements */
-                              --spacing-small: 8px;
-                              --spacing-medium: 16px;
-                              --spacing-large: 24px;
+                                  /* Espacements */
+                                  --spacing-small: 8px;
+                                  --spacing-medium: 16px;
+                                  --spacing-large: 24px;
 
-                              /* Typographie */
-                              --font-family: "Inter", Arial, sans-serif;
+                                  /* Typographie */
+                                  --font-family: "Inter", Arial, sans-serif;
 
-                              /* Layout */
-                              --sidebar-width: 250px;
-                              --header-height: auto;
-                          }
+                                  /* Layout */
+                                  --sidebar-width: 250px;
+                                  --header-height: auto;
+                              }
 
-/* ========================================
-2. VARIABLES - THÈME SOMBRE
-======================================== */
+                              /* ========================================
+                                 2. VARIABLES - THÈME CLAIR
+                              ======================================== */
 
-[data-theme="dark"] {
-    color-scheme: dark;
+                              [data-theme="light"] {
+                                  color-scheme: light;
 
-    --color-primary: #60a5fa;
-    --color-primary-hover: #93c5fd;
+                                  --color-primary: #2563eb;
+                                  --color-primary-hover: #1d4ed8;
+                                  --color-secondary: #64748b;
+                                  --color-success: #16a34a;
+                                  --color-danger: #dc2626;
+                                  --color-warning: #d97706;
+                                  --color-info: #0891b2;
 
-    --color-secondary: #94a3b8;
-    --color-success: #4ade80;
-    --color-danger: #f87171;
-    --color-warning: #fbbf24;
-    --color-info: #22d3ee;
+                                  --color-background: #f8fafc;
+                                  --color-surface: #ffffff;
+                                  --color-surface-secondary: #f1f5f9;
 
-    --color-background: #0f172a;
-    --color-surface: #1e293b;
-    --color-surface-secondary: #334155;
+                                  --color-text: #0f172a;
+                                  --color-text-secondary: #64748b;
 
-    --color-text: #f1f5f9;
-    --color-text-secondary: #94a3b8;
-
-    --color-border: #334155;
-    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
+                                  --color-border: #e2e8f0;
+                                  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+                              }
 
 /* ========================================
 3. RESET ET STYLES GLOBAUX
