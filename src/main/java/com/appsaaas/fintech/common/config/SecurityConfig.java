@@ -94,13 +94,8 @@ public class SecurityConfig {
 
         // Origines autorisées
         configuration.setAllowedOrigins(List.of(
-                "http://192.168.137.1:5500",
                 "https://192.168.15.5:5500",
-                "http://127.0.0.1:5500",
-                "http://172.22.96.1:5500",
-                "http://localhost:5500",
                 "http://192.168.15.5:5500",
-                "http://192.168.15.1:5500",
                 "http://souhaile.runasp.net",
                 "https://souhaile.runasp.net"
         ));

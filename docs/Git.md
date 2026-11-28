@@ -5,7 +5,7 @@ git add -A
 
 Étape 2 — Créer le commit sur main
 ===================================
-git commit -m "feat: update fintech documentation, security and dark theme"
+git commit -m "feat: security and dark theme"
 git push origin main
 GitHub contient maintenant le commit a55b241 sur main.
 
@@ -16,7 +16,7 @@ git subtree split --prefix=frontend main
 
 Étape 4 — Actualiser la branche frontend-deploy-ready
 ====================================================
-git branch -f frontend-deploy-ready 158d090aa49cdd1810c04ab24ec2aeb894d41f42
+git branch -f frontend-deploy-ready xxxxxxxxxxxxxxxxxxxxxxxxxxx
 Elle déplace uniquement ta branche locale frontend-deploy-ready vers la nouvelle version du frontend.
 git log -1 --oneline frontend-deploy-ready
 Parfait ! La branche locale frontend-deploy-ready pointe maintenant vers 158d090.
