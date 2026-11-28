@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="manifest" href="../manifest.json">
+        <meta name="theme-color" content="#0f172a">
+
+        <!-- Compatibilité iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Cash Flow">
+        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+        <title>Dashboard | Cash Flow</title>
+
+        <!-- ========================================
+             BOOTSTRAP
+        ======================================== -->
+        <link
+                href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             GOOGLE FONTS
+        ======================================== -->
+
+        <link
+                href="../assets/vendor/fonts/inter/inter.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             FINTECH CSS
+        ======================================== -->
+
+        <!-- Styles communs -->
+        <link rel="stylesheet" href="../assets/css/style.css">
+
+        <!-- Styles spécifiques Dashboard -->
+        <link rel="stylesheet" href="../assets/css/categories.css">
+
+    </head>
+
+    <title>Catégories | Cash Flow</title>
+    <!-- Bootstrap -->
+    <link
+            href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+            href="../assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css"
+            rel="stylesheet">
+
+    <!-- Styles globaux -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- Styles spécifiques aux catégories -->
+    <link rel="stylesheet" href="../assets/css/categories.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         width="28"
+                                         height="28"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                <path d="M5 5a10 10 0 0 0 0 14"/>
+                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                <path d="M19 5a10 10 0 0 1 0 14"/>
+                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                <rect x="10" y="7" width="4" height="10" rx="1"/>
+            </svg></div>
+            <span class="brand-name">Cash Flow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-title">MENU PRINCIPAL</div>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-grid"></i></span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-wallet2"></i></span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link active">
+                <span class="nav-icon"><i class="bi bi-tags"></i></span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-arrow-left-right"></i></span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-pie-chart"></i></span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-bar-chart"></i></span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">FINTECH SaaS</div>
+            <div class="sidebar-version">Version 1.0</div>
+        </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div class="header-title">
+                <h1>Gestion des catégories</h1>
+                <p>Organisez vos catégories de revenus et de dépenses.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème">
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Utilisateur</div>
+                        <div class="user-role">Account Owner</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="categories-page">
+
+            <!-- ACTIONS -->
+            <div class="categories-toolbar">
+
+                <div>
+                    <h2 class="categories-section-title">Mes catégories</h2>
+                    <p class="categories-section-description">
+                        Gérez les catégories utilisées dans vos transactions.
+                    </p>
+                </div>
+
+                <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="addCategoryButton">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Nouvelle catégorie
+                </button>
+
+            </div>
+
+            <!-- ALERTES -->
+            <div
+                    id="categoryAlert"
+                    class="alert d-none"
+                    role="alert">
+            </div>
+
+            <!-- STATISTIQUES -->
+            <div class="category-statistics">
+
+                <div class="card category-stat-card">
+                    <div class="category-stat-content">
+                        <div>
+                            <div class="category-stat-label">
+                                Total des catégories
+                            </div>
+                            <div class="category-stat-value" id="totalCategories">
+                                0
+                            </div>
+                        </div>
+
+                        <div class="category-stat-icon total-icon">
+                            <i class="bi bi-tags"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-stat-card">
+                    <div class="category-stat-content">
+                        <div>
+                            <div class="category-stat-label">
+                                Catégories de revenus
+                            </div>
+                            <div class="category-stat-value income-value" id="incomeCategories">
+                                0
+                            </div>
+                        </div>
+
+                        <div class="category-stat-icon income-icon">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-stat-card">
+                    <div class="category-stat-content">
+                        <div>
+                            <div class="category-stat-label">
+                                Catégories de dépenses
+                            </div>
+                            <div class="category-stat-value expense-value" id="expenseCategories">
+                                0
+                            </div>
+                        </div>
+
+                        <div class="category-stat-icon expense-icon">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LISTE DES CATÉGORIES -->
+            <div class="card categories-list-card">
+
+                <div class="categories-list-header">
+
+                    <div>
+                        <h2 class="categories-section-title">
+                            Liste des catégories
+                        </h2>
+                        <p class="categories-section-description">
+                            Consultez et gérez vos catégories.
+                        </p>
+                    </div>
+
+                    <div class="categories-filters">
+
+                        <div class="category-filter">
+                            <label for="categoryTypeFilter">Type</label>
+
+                            <select
+                                    class="form-select"
+                                    id="categoryTypeFilter"
+                                    aria-label="Filtrer par type">
+
+                                <option value="ALL">Tous les types</option>
+                                <option value="INCOME">Revenus</option>
+                                <option value="EXPENSE">Dépenses</option>
+
+                            </select>
+                        </div>
+
+                        <div class="category-filter">
+                            <label for="categoryStatusFilter">Statut</label>
+
+                            <select
+                                    class="form-select"
+                                    id="categoryStatusFilter"
+                                    aria-label="Filtrer par statut">
+
+                                <option value="ALL">Tous les statuts</option>
+                                <option value="ACTIVE">Actives</option>
+                                <option value="INACTIVE">Désactivées</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="categories-table-container">
+
+                    <div class="table-responsive">
+
+                        <table class="table categories-table align-middle">
+
+                            <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th>Origine</th>
+                                <th>Statut</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="categoriesTableBody">
+
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="category-loading">
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        Chargement des catégories...
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL : CRÉATION / MODIFICATION -->
+<div
+        class="modal fade"
+        id="categoryModal"
+        tabindex="-1"
+        aria-labelledby="categoryModalTitle"
+        aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form id="categoryForm">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-5" id="categoryModalTitle">
+                        Nouvelle catégorie
+                    </h2>
+
+                    <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="categoryId">
+
+                    <div class="mb-3">
+                        <label for="categoryName" class="form-label">
+                            Nom de la catégorie
+                        </label>
+
+                        <input
+                                type="text"
+                                class="form-control"
+                                id="categoryName"
+                                maxlength="100"
+                                placeholder="Exemple : Restaurant"
+                                required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoryType" class="form-label">
+                            Type de catégorie
+                        </label>
+
+                        <select
+                                class="form-select"
+                                id="categoryType"
+                                required>
+
+                            <option value="INCOME">Revenu</option>
+                            <option value="EXPENSE" selected>Dépense</option>
+
+                        </select>
+                    </div>
+
+                    <div
+                            id="categoryFormError"
+                            class="alert alert-danger d-none"
+                            role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Annuler
+                    </button>
+
+                    <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="saveCategoryButton">
+                        Enregistrer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/categories.js"></script>
+
+</body>
+</html>

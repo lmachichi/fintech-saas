@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Compatibilité iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cash Flow">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+    <title>Dashboard | Cash Flow</title>
+
+    <!-- ========================================
+         BOOTSTRAP
+    ======================================== -->
+    <link
+            href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+
+    <!-- ========================================
+         GOOGLE FONTS
+    ======================================== -->
+
+    <link
+            href="../assets/vendor/fonts/inter/inter.css"
+            rel="stylesheet"
+    >
+
+    <!-- ========================================
+         FINTECH CSS
+    ======================================== -->
+
+    <!-- Styles communs -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- Styles spécifiques Dashboard -->
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ========================================
+         SIDEBAR
+    ======================================== -->
+
+    <aside class="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <span class="brand-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         width="28"
+         height="28"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M5 5a10 10 0 0 0 0 14"/>
+        <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+        <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+        <rect x="10" y="7" width="4" height="10" rx="1"/>
+    </svg>
+            </span>
+
+            <span class="brand-name">Cash Flow</span>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MENU PRINCIPAL</p>
+
+            <a href="dashboard.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <span class="sidebar-footer-text">
+                FINTECH SaaS
+            </span>
+
+            <span class="sidebar-version">
+                Version 1.0
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+
+    <main class="main-content">
+
+        <!-- ========================================
+             HEADER
+        ======================================== -->
+
+        <header class="main-header">
+
+            <div class="header-title">
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Bienvenue dans votre espace financier.
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <!-- Theme Toggle -->
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème"
+                >
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <!-- User Profile -->
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+                    <div class="user-info">
+
+                        <span class="user-name" id="userName">
+                            Utilisateur
+                        </span>
+
+                        <span class="user-role">
+                            Account Owner
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ========================================
+             FINANCIAL SUMMARY
+        ======================================== -->
+
+        <section class="financial-summary">
+
+            <!-- Total Balance -->
+            <article class="stat-card">
+
+                <div class="stat-card-header">
+
+                    <span class="stat-label">
+                        Solde total
+                    </span>
+
+                    <span class="stat-icon balance-icon">
+                        💰
+                    </span>
+
+                </div>
+
+                <div class="stat-value" id="totalBalance">
+
+                    <div class="balance-row">
+                        <span>BRL</span>
+                        <strong id="balanceBRL">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <p class="stat-description">
+                    Solde de tous vos comptes BRL actifs
+                </p>
+
+            </article>
+
+
+            <!-- Monthly Income -->
+            <article class="stat-card">
+
+                <div class="stat-card-header">
+
+                    <span class="stat-label">
+                        Revenus du mois
+                    </span>
+
+                    <span class="stat-icon income-icon">
+                        ↗
+                    </span>
+
+                </div>
+
+                <div class="stat-value" id="monthlyIncome">
+
+                    <div class="balance-row">
+                        <span>BRL</span>
+                        <strong id="incomeBRL">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <p class="stat-description">
+                    Total des revenus en BRL
+                </p>
+
+            </article>
+
+
+            <!-- Monthly Expenses -->
+            <article class="stat-card">
+
+                <div class="stat-card-header">
+
+                    <span class="stat-label">
+                        Dépenses du mois
+                    </span>
+
+                    <span class="stat-icon expense-icon">
+                        ↘
+                    </span>
+
+                </div>
+
+                <div class="stat-value" id="monthlyExpenses">
+
+                    <div class="balance-row">
+                        <span>BRL</span>
+                        <strong id="expenseBRL">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <p class="stat-description">
+                    Total des dépenses en BRL
+                </p>
+
+            </article>
+
+
+            <!-- Net Savings -->
+            <article class="stat-card">
+
+                <div class="stat-card-header">
+
+                    <span class="stat-label">
+                        Épargne nette
+                    </span>
+
+                    <span class="stat-icon savings-icon">
+                        📈
+                    </span>
+
+                </div>
+
+                <div class="stat-value" id="netSavings">
+
+                    <div class="balance-row">
+                        <span>BRL</span>
+                        <strong id="savingsBRL">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <p class="stat-description">
+                    Revenus moins dépenses en BRL
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ========================================
+             DASHBOARD CHARTS
+        ======================================== -->
+
+        <section class="dashboard-charts">
+
+            <article class="card chart-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2 class="card-title">
+                            Évolution financière
+                        </h2>
+
+                        <p>
+                            Revenus et dépenses mensuels
+                        </p>
+
+                    </div>
+
+                    <select
+                            id="chartPeriod"
+                            class="form-select chart-filter"
+                            aria-label="Sélectionner la période du graphique"
+                    >
+                        <option value="6">6 derniers mois</option>
+                        <option value="12">12 derniers mois</option>
+                    </select>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ========================================
+             RECENT TRANSACTIONS
+        ======================================== -->
+
+        <section class="recent-transactions">
+
+            <article class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2 class="card-title">
+                            Transactions récentes
+                        </h2>
+
+                        <p>
+                            Les dernières opérations financières
+                        </p>
+
+                    </div>
+
+                    <a
+                            href="transactions.html"
+                            class="btn btn-secondary"
+                    >
+                        Voir tout
+                    </a>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Catégorie</th>
+                            <th>Compte</th>
+                            <th>Montant</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="recentTransactionsTable">
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                Aucune transaction disponible.
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<!-- Bootstrap -->
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<!-- Chart.js -->
+<script src="../assets/vendor/chart.js/chart.umd.js"></script>
+
+<!-- FINTECH Application -->
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+
+</body>
+</html>

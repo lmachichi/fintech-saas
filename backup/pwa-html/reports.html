@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="manifest" href="../manifest.json">
+        <meta name="theme-color" content="#0f172a">
+
+        <!-- Compatibilité iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Cash Flow">
+        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+        <title>Dashboard | Cash Flow</title>
+
+        <!-- ========================================
+             BOOTSTRAP
+        ======================================== -->
+        <link
+                href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             GOOGLE FONTS
+        ======================================== -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             FINTECH CSS
+        ======================================== -->
+
+        <!-- Styles communs -->
+        <link rel="stylesheet" href="../assets/css/style.css">
+
+        <!-- Styles spécifiques Dashboard -->
+        <link rel="stylesheet" href="../assets/css/reports.css">
+
+    </head>
+
+    <title>Reports | Cash Flow</title>
+
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- CSS spécifique Reports -->
+    <link rel="stylesheet" href="../assets/css/reports.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         width="28"
+                                         height="28"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                <path d="M5 5a10 10 0 0 0 0 14"/>
+                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                <path d="M19 5a10 10 0 0 1 0 14"/>
+                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                <rect x="10" y="7" width="4" height="10" rx="1"/>
+            </svg></div>
+            <span class="brand-name">Cash Flow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-title">MENU PRINCIPAL</div>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-grid"></i></span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-wallet2"></i></span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-tags"></i></span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-arrow-left-right"></i></span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-pie-chart"></i></span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link active">
+                <span class="nav-icon"><i class="bi bi-bar-chart"></i></span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">FINTECH SaaS</div>
+            <div class="sidebar-version">Version 1.0</div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div class="header-title">
+                <h1>Reports</h1>
+                <p>Analysez vos revenus, dépenses et votre évolution financière.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème">
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">U</div>
+
+                    <div class="user-info">
+                        <span class="user-name" id="userName">
+                            Utilisateur
+                        </span>
+
+                        <span class="user-role">
+                            Account Owner
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="reports-page">
+
+            <!-- FILTRES -->
+            <section class="card report-filters">
+
+                <div class="report-section-header">
+                    <div>
+                        <h2 class="report-section-title">Filtres des rapports</h2>
+                        <p class="report-section-description">
+                            Sélectionnez une période, un compte et une devise.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-filters-grid">
+
+                    <div class="report-filter-group">
+                        <label for="startDate">Date de début</label>
+                        <input
+                                type="date"
+                                id="startDate"
+                                class="form-control">
+                    </div>
+
+                    <div class="report-filter-group">
+                        <label for="endDate">Date de fin</label>
+                        <input
+                                type="date"
+                                id="endDate"
+                                class="form-control">
+                    </div>
+
+                    <div class="report-filter-group">
+                        <label for="accountFilter">Compte</label>
+                        <select id="accountFilter" class="form-select">
+                            <option value="">Tous les comptes</option>
+                        </select>
+                    </div>
+
+                    <div class="report-filter-group">
+                        <label for="currencyFilter">Devise</label>
+                        <select id="currencyFilter" class="form-select">
+                            <option value="BRL">BRL - Réal brésilien</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - Dollar américain</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="report-filter-actions">
+
+                    <button
+                            type="button"
+                            id="applyFilters"
+                            class="btn btn-primary">
+                        <i class="bi bi-funnel me-2"></i>
+                        Appliquer les filtres
+                    </button>
+
+                    <button
+                            type="button"
+                            id="resetFilters"
+                            class="btn btn-secondary">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>
+                        Réinitialiser
+                    </button>
+
+                </div>
+
+                <div
+                        id="reportMessage"
+                        class="report-message"
+                        role="status">
+                </div>
+
+            </section>
+
+            <!-- INDICATEURS FINANCIERS -->
+            <section class="report-summary">
+
+                <article class="card report-stat-card">
+
+                    <div class="report-stat-content">
+                        <div>
+                            <div class="report-stat-label">Revenus</div>
+                            <div class="report-stat-value income-value" id="reportIncome">
+                                R$ 0,00
+                            </div>
+                        </div>
+
+                        <div class="report-stat-icon income-icon">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+                    </div>
+
+                    <p class="report-stat-description">
+                        Total des revenus sur la période
+                    </p>
+
+                </article>
+
+                <article class="card report-stat-card">
+
+                    <div class="report-stat-content">
+                        <div>
+                            <div class="report-stat-label">Dépenses</div>
+                            <div class="report-stat-value expense-value" id="reportExpenses">
+                                R$ 0,00
+                            </div>
+                        </div>
+
+                        <div class="report-stat-icon expense-icon">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+                    </div>
+
+                    <p class="report-stat-description">
+                        Total des dépenses sur la période
+                    </p>
+
+                </article>
+
+                <article class="card report-stat-card">
+
+                    <div class="report-stat-content">
+                        <div>
+                            <div class="report-stat-label">Solde net</div>
+                            <div class="report-stat-value" id="reportNet">
+                                R$ 0,00
+                            </div>
+                        </div>
+
+                        <div class="report-stat-icon balance-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                    </div>
+
+                    <p class="report-stat-description">
+                        Revenus moins dépenses
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- GRAPHIQUES PRINCIPAUX -->
+            <section class="reports-charts-grid">
+
+                <article class="card report-chart-card">
+
+                    <div class="report-card-header">
+                        <div>
+                            <h2 class="report-section-title">Revenus et dépenses</h2>
+                            <p class="report-section-description">
+                                Comparaison mensuelle sur la période sélectionnée.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-chart-container">
+                        <canvas id="monthlyIncomeExpenseChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="card report-chart-card">
+
+                    <div class="report-card-header">
+                        <div>
+                            <h2 class="report-section-title">Dépenses par catégorie</h2>
+                            <p class="report-section-description">
+                                Répartition de vos dépenses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-chart-container">
+                        <canvas id="expensesCategoryChart"></canvas>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ÉVOLUTION DU SOLDE -->
+            <section class="report-section">
+
+                <article class="card report-chart-card">
+
+                    <div class="report-card-header">
+                        <div>
+                            <h2 class="report-section-title">Évolution du solde</h2>
+                            <p class="report-section-description">
+                                Visualisation de votre évolution financière.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-chart-container balance-chart-container">
+                        <canvas id="balanceEvolutionChart"></canvas>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- COMPARAISON DES PÉRIODES -->
+            <section class="report-section">
+
+                <article class="card comparison-card">
+
+                    <div class="report-card-header">
+                        <div>
+                            <h2 class="report-section-title">Comparaison des périodes</h2>
+                            <p class="report-section-description">
+                                Comparez deux périodes financières.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="comparison-grid">
+
+                        <div class="report-filter-group">
+                            <label for="comparisonStartDate">
+                                Début de la période 1
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="comparisonStartDate"
+                                    class="form-control">
+                        </div>
+
+                        <div class="report-filter-group">
+                            <label for="comparisonEndDate">
+                                Fin de la période 1
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="comparisonEndDate"
+                                    class="form-control">
+                        </div>
+
+                        <div class="report-filter-group">
+                            <label for="secondStartDate">
+                                Début de la période 2
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="secondStartDate"
+                                    class="form-control">
+                        </div>
+
+                        <div class="report-filter-group">
+                            <label for="secondEndDate">
+                                Fin de la période 2
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="secondEndDate"
+                                    class="form-control">
+                        </div>
+
+                    </div>
+
+                    <div class="report-filter-actions">
+
+                        <button
+                                type="button"
+                                id="comparePeriods"
+                                class="btn btn-primary">
+                            <i class="bi bi-arrow-left-right me-2"></i>
+                            Comparer les périodes
+                        </button>
+
+                    </div>
+
+                    <div
+                            id="comparisonResult"
+                            class="comparison-result">
+                        Sélectionnez deux périodes pour effectuer une comparaison.
+                    </div>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/reports.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="manifest" href="../manifest.json">
+        <meta name="theme-color" content="#0f172a">
+
+        <!-- Compatibilité iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Cash Flow">
+        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+        <title>Dashboard | Cash Flow</title>
+
+        <!-- ========================================
+             BOOTSTRAP
+        ======================================== -->
+        <link
+                href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             GOOGLE FONTS
+        ======================================== -->
+
+        <link
+                href="../assets/vendor/fonts/inter/inter.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             FINTECH CSS
+        ======================================== -->
+
+        <!-- Styles communs -->
+        <link rel="stylesheet" href="../assets/css/style.css">
+
+        <!-- Styles spécifiques Dashboard -->
+        <link rel="stylesheet" href="../assets/css/transaction.css">
+
+    </head>
+
+    <title>Transactions | Cash Flow</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+            href="../assets/vendor/bootstrap/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+
+    <link
+            href="../assets/vendor/fonts/inter/inter.css"
+            rel="stylesheet"
+    >
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- CSS Transactions -->
+    <link rel="stylesheet" href="../assets/css/transaction.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
+                                          viewBox="0 0 24 24"
+                                          width="28"
+                                          height="28"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round">
+
+        <path d="M5 5a10 10 0 0 0 0 14"/>
+        <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+        <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+        <rect x="10" y="7" width="4" height="10" rx="1"/>
+    </svg></span>
+            <span class="brand-name">Cash Flow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MENU PRINCIPAL</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link active">
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="sidebar-footer-text">FINTECH SaaS</span>
+            <span class="sidebar-version">Version 1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content transactions-page">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div class="header-title">
+                <h1>Transactions</h1>
+                <p>Gérez vos revenus et vos dépenses.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème"
+                >
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+                    <div class="user-info">
+                        <span class="user-name" id="userName">
+                            Utilisateur
+                        </span>
+
+                        <span class="user-role">
+                            Account Owner
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORMULAIRE DE TRANSACTION -->
+        <section class="transaction-form-section">
+
+            <article class="card transaction-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2 class="card-title" id="transactionFormTitle">
+                            Nouvelle transaction
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Enregistrez un revenu ou une dépense.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form id="transactionForm">
+
+                        <div class="row">
+
+                            <!-- Type -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionType"
+                                        class="form-label"
+                                >
+                                    Type
+                                </label>
+
+                                <select
+                                        id="transactionType"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner un type
+                                    </option>
+
+                                    <option value="INCOME">
+                                        Revenu
+                                    </option>
+
+                                    <option value="EXPENSE">
+                                        Dépense
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Compte -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionAccount"
+                                        class="form-label"
+                                >
+                                    Compte
+                                </label>
+
+                                <select
+                                        id="transactionAccount"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner un compte
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Catégorie -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionCategory"
+                                        class="form-label"
+                                >
+                                    Catégorie
+                                </label>
+
+                                <select
+                                        id="transactionCategory"
+                                        class="form-select"
+                                        required
+                                >
+                                    <option value="">
+                                        Sélectionner une catégorie
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- Montant -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionAmount"
+                                        class="form-label"
+                                >
+                                    Montant
+                                </label>
+
+                                <input
+                                        type="number"
+                                        id="transactionAmount"
+                                        class="form-control"
+                                        min="0.01"
+                                        step="0.01"
+                                        placeholder="0,00"
+                                        required
+                                >
+
+                            </div>
+
+
+                            <!-- Description -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionDescription"
+                                        class="form-label"
+                                >
+                                    Description
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="transactionDescription"
+                                        class="form-control"
+                                        maxlength="255"
+                                        placeholder="Description de la transaction"
+                                >
+
+                            </div>
+
+
+                            <!-- Date -->
+                            <div class="col-md-6 mb-3">
+
+                                <label
+                                        for="transactionDate"
+                                        class="form-label"
+                                >
+                                    Date
+                                </label>
+
+                                <input
+                                        type="date"
+                                        id="transactionDate"
+                                        class="form-control"
+                                        required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Messages -->
+                        <div
+                                id="transactionError"
+                                class="transaction-message transaction-error"
+                                role="alert"
+                        ></div>
+
+                        <div
+                                id="transactionSuccess"
+                                class="transaction-message transaction-success"
+                                role="status"
+                        ></div>
+
+
+                        <!-- Boutons -->
+                        <div class="transaction-form-actions">
+
+                            <button
+                                    type="submit"
+                                    id="saveTransactionButton"
+                                    class="btn btn-primary"
+                            >
+                                Enregistrer la transaction
+                            </button>
+
+                            <button
+                                    type="button"
+                                    id="cancelEditButton"
+                                    class="btn btn-secondary d-none"
+                            >
+                                Annuler
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- HISTORIQUE -->
+        <section class="transactions-history">
+
+            <article class="card transaction-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2 class="card-title">
+                            Historique des transactions
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Consultez et gérez toutes vos opérations financières.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-container">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Compte</th>
+                                <th>Catégorie</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="transactionsList">
+
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    Chargement des transactions...
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/transactions.js?v=2"></script>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="manifest" href="../manifest.json">
+        <meta name="theme-color" content="#0f172a">
+
+        <!-- Compatibilité iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Cash Flow">
+        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+        <title>Dashboard | Cash Flow</title>
+
+        <!-- ========================================
+             BOOTSTRAP
+        ======================================== -->
+        <link
+                href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             GOOGLE FONTS
+        ======================================== -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             FINTECH CSS
+        ======================================== -->
+
+        <!-- Styles communs -->
+        <link rel="stylesheet" href="../assets/css/style.css">
+
+        <!-- Styles spécifiques Dashboard -->
+        <link rel="stylesheet" href="../assets/css/budgets.css">
+
+    </head>
+
+    <title>Budgets | Cash Flow</title>
+
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet">
+
+    <!-- Styles globaux -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- Styles spécifiques -->
+    <link rel="stylesheet" href="../assets/css/budgets.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         width="28"
+                                         height="28"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                <path d="M5 5a10 10 0 0 0 0 14"/>
+                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                <path d="M19 5a10 10 0 0 1 0 14"/>
+                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                <rect x="10" y="7" width="4" height="10" rx="1"/>
+            </svg></div>
+            <span class="brand-name">Cash Flow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-title">MENU PRINCIPAL</div>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-grid"></i></span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-wallet2"></i></span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-tags"></i></span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-arrow-left-right"></i></span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link active">
+                <span class="nav-icon"><i class="bi bi-pie-chart"></i></span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-bar-chart"></i></span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">FINTECH SaaS</div>
+            <div class="sidebar-version">Version 1.0</div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div class="header-title">
+                <h1>Gestion des budgets</h1>
+                <p>Planifiez et contrôlez vos dépenses mensuelles.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème">
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">U</div>
+
+                    <div class="user-info">
+                        <div class="user-name" id="userName">
+                            Utilisateur
+                        </div>
+                        <div class="user-role">
+                            Account Owner
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="budgets-page">
+
+            <!-- INTRODUCTION -->
+            <div class="budgets-intro">
+                <div>
+                    <h2 class="budgets-section-title">
+                        Vue d'ensemble
+                    </h2>
+                    <p class="budgets-section-description">
+                        Consultez vos limites budgétaires et vos dépenses.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STATISTIQUES -->
+            <section class="budget-statistics">
+
+                <div class="card budget-stat-card">
+                    <div class="budget-stat-content">
+                        <div>
+                            <div class="budget-stat-label">
+                                Budgets actifs
+                            </div>
+                            <div class="budget-stat-value" id="totalBudgets">
+                                0
+                            </div>
+                            <p class="budget-stat-description">
+                                Nombre de budgets actifs
+                            </p>
+                        </div>
+
+                        <div class="budget-stat-icon total-icon">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card budget-stat-card">
+                    <div class="budget-stat-content">
+                        <div>
+                            <div class="budget-stat-label">
+                                Total des limites
+                            </div>
+                            <div class="budget-stat-value" id="totalBudgetLimits">
+                                -
+                            </div>
+                            <p class="budget-stat-description">
+                                Somme des limites budgétaires
+                            </p>
+                        </div>
+
+                        <div class="budget-stat-icon limits-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card budget-stat-card">
+                    <div class="budget-stat-content">
+                        <div>
+                            <div class="budget-stat-label">
+                                Total dépensé
+                            </div>
+                            <div class="budget-stat-value expense-value" id="totalBudgetSpent">
+                                -
+                            </div>
+                            <p class="budget-stat-description">
+                                Dépenses enregistrées
+                            </p>
+                        </div>
+
+                        <div class="budget-stat-icon expense-icon">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card budget-stat-card">
+                    <div class="budget-stat-content">
+                        <div>
+                            <div class="budget-stat-label">
+                                Montant restant
+                            </div>
+                            <div class="budget-stat-value income-value" id="totalBudgetRemaining">
+                                -
+                            </div>
+                            <p class="budget-stat-description">
+                                Limites moins dépenses
+                            </p>
+                        </div>
+
+                        <div class="budget-stat-icon remaining-icon">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FORMULAIRE -->
+            <section class="card budget-form-card">
+
+                <div class="budget-card-header">
+                    <div>
+                        <h2 class="budgets-section-title" id="budgetFormTitle">
+                            Nouveau budget
+                        </h2>
+                        <p class="budgets-section-description">
+                            Définissez une limite de dépenses pour un compte et une catégorie.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="budget-card-body">
+
+                    <form id="budgetForm">
+
+                        <div class="row g-3">
+
+                            <!-- COMPTE -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+
+                                    <label for="budgetAccount" class="form-label">
+                                        Compte
+                                    </label>
+
+                                    <select
+                                            id="budgetAccount"
+                                            class="form-control"
+                                            required>
+
+                                        <option value="">
+                                            Sélectionner un compte
+                                        </option>
+
+                                    </select>
+
+                                </div>
+                            </div>
+
+                            <!-- CATEGORIE -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+
+                                    <label for="budgetCategory" class="form-label">
+                                        Catégorie de dépense
+                                    </label>
+
+                                    <select
+                                            id="budgetCategory"
+                                            class="form-control"
+                                            required>
+
+                                        <option value="">
+                                            Sélectionner une catégorie
+                                        </option>
+
+                                    </select>
+
+                                </div>
+                            </div>
+
+                            <!-- MOIS -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+
+                                    <label for="budgetMonth" class="form-label">
+                                        Mois
+                                    </label>
+
+                                    <input
+                                            type="month"
+                                            id="budgetMonth"
+                                            class="form-control"
+                                            required>
+
+                                </div>
+                            </div>
+
+                            <!-- LIMITE -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+
+                                    <label for="budgetLimit" class="form-label">
+                                        Limite budgétaire
+                                    </label>
+
+                                    <input
+                                            type="number"
+                                            id="budgetLimit"
+                                            class="form-control"
+                                            min="0.01"
+                                            step="0.01"
+                                            placeholder="Exemple : 500.00"
+                                            required>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- MESSAGES -->
+                        <div
+                                id="budgetError"
+                                class="text-danger mb-3"
+                                role="alert">
+                        </div>
+
+                        <div
+                                id="budgetSuccess"
+                                class="text-success mb-3"
+                                role="status">
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="budget-form-actions">
+
+                            <button
+                                    type="submit"
+                                    class="btn btn-primary"
+                                    id="saveBudgetButton">
+                                <i class="bi bi-check-lg me-2"></i>
+                                Enregistrer le budget
+                            </button>
+
+                            <button
+                                    type="button"
+                                    class="btn btn-outline-secondary d-none"
+                                    id="cancelEditButton">
+                                Annuler
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- LISTE DES BUDGETS -->
+            <section class="card budgets-list-card">
+
+                <div class="budgets-list-header">
+
+                    <div>
+                        <h2 class="budgets-section-title">
+                            Mes budgets
+                        </h2>
+                        <p class="budgets-section-description">
+                            Suivez vos dépenses et vos limites mensuelles.
+                        </p>
+                    </div>
+
+                    <div class="budget-month-filter">
+
+                        <label for="budgetMonthFilter">
+                            Filtrer par mois
+                        </label>
+
+                        <select
+                                id="budgetMonthFilter"
+                                class="form-control"
+                                aria-label="Filtrer par mois">
+
+                            <option value="ALL">
+                                Tous les mois
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="budgets-table-container">
+
+                    <div class="table-responsive">
+
+                        <table class="table budgets-table">
+
+                            <thead>
+                            <tr>
+                                <th>Mois</th>
+                                <th>Compte</th>
+                                <th>Catégorie</th>
+                                <th>Limite</th>
+                                <th>Dépensé</th>
+                                <th>Restant</th>
+                                <th>Progression</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="budgetsList">
+
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <div class="budget-loading">
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        Chargement des budgets...
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/budgets.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="manifest" href="../manifest.json">
+        <meta name="theme-color" content="#0f172a">
+
+        <!-- Compatibilité iOS -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="Cash Flow">
+        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+
+        <title>Dashboard | Cash Flow</title>
+
+        <!-- ========================================
+             BOOTSTRAP
+        ======================================== -->
+        <link
+                href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             GOOGLE FONTS
+        ======================================== -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+                rel="stylesheet"
+        >
+
+        <!-- ========================================
+             FINTECH CSS
+        ======================================== -->
+
+        <!-- Styles communs -->
+        <link rel="stylesheet" href="../assets/css/style.css">
+
+        <!-- Styles spécifiques Dashboard -->
+        <link rel="stylesheet" href="../assets/css/accounts.css">
+
+    </head>
+
+    <title>Accounts | Cash Flow</title>
+
+    <!-- Bootstrap 5.3.8 -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+    >
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- CSS Accounts -->
+    <link rel="stylesheet" href="../assets/css/accounts.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
+                                          viewBox="0 0 24 24"
+                                          width="28"
+                                          height="28"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round">
+
+        <path d="M5 5a10 10 0 0 0 0 14"/>
+        <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+        <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+        <rect x="10" y="7" width="4" height="10" rx="1"/>
+    </svg></span>
+            <span class="brand-name">Cash Flow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MENU PRINCIPAL</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="accounts.html" class="nav-link active">
+                <span class="nav-icon">▣</span>
+                <span>Accounts</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span class="nav-icon">◈</span>
+                <span>Categories</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="budgets.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Budgets</span>
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="sidebar-footer-text">FINTECH SaaS</span>
+            <span class="sidebar-version">Version 1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content accounts-page">
+
+        <!-- HEADER -->
+        <header class="main-header">
+
+            <div class="header-title">
+                <h1>Accounts</h1>
+                <p>Gérez vos comptes financiers.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                        type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Changer le thème"
+                        title="Changer le thème"
+                >
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        U
+                    </div>
+
+                    <div class="user-info">
+                        <span class="user-name" id="userName">
+                            Utilisateur
+                        </span>
+
+                        <span class="user-role">
+                            Account Owner
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORMULAIRE DE CRÉATION -->
+        <section class="account-form-section">
+
+            <article class="card account-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2 class="card-title">
+                            Ajouter un compte
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Enregistrez un nouveau compte financier.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form id="accountForm">
+
+                        <div class="row g-3">
+
+                            <!-- Nom du compte -->
+                            <div class="col-md-6">
+
+                                <label
+                                        for="accountName"
+                                        class="form-label"
+                                >
+                                    Nom du compte
+                                </label>
+
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="accountName"
+                                        maxlength="100"
+                                        placeholder="Ex : Mon compte courant"
+                                        required
+                                >
+
+                            </div>
+
+
+                            <!-- Type de compte -->
+                            <div class="col-md-6">
+
+                                <label
+                                        for="accountType"
+                                        class="form-label"
+                                >
+                                    Type de compte
+                                </label>
+
+                                <select
+                                        class="form-select"
+                                        id="accountType"
+                                        required
+                                >
+
+                                    <option value="">
+                                        Choisir un type
+                                    </option>
+
+                                    <option value="BANK">
+                                        Compte bancaire
+                                    </option>
+
+                                    <option value="CASH">
+                                        Espèces
+                                    </option>
+
+                                    <option value="SAVINGS">
+                                        Épargne
+                                    </option>
+
+                                    <option value="CREDIT_CARD">
+                                        Carte de crédit
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Devise -->
+                            <div class="col-md-6">
+
+                                <label
+                                        for="accountCurrency"
+                                        class="form-label"
+                                >
+                                    Devise
+                                </label>
+
+                                <select
+                                        class="form-select"
+                                        id="accountCurrency"
+                                        required
+                                >
+
+                                    <option value="BRL">
+                                        BRL - Real brésilien
+                                    </option>
+
+                                    <option value="EUR">
+                                        EUR - Euro
+                                    </option>
+
+                                    <option value="USD">
+                                        USD - Dollar américain
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Solde initial -->
+                            <div class="col-md-6">
+
+                                <label
+                                        for="initialBalance"
+                                        class="form-label"
+                                >
+                                    Solde initial
+                                </label>
+
+                                <input
+                                        type="number"
+                                        class="form-control"
+                                        id="initialBalance"
+                                        min="0"
+                                        step="0.01"
+                                        value="0.00"
+                                        required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Messages -->
+                        <p
+                                id="accountError"
+                                class="account-message account-error"
+                                role="alert"
+                        ></p>
+
+                        <p
+                                id="accountSuccess"
+                                class="account-message account-success"
+                                role="status"
+                        ></p>
+
+
+                        <!-- Bouton -->
+                        <div class="account-form-actions">
+
+                            <button
+                                    type="submit"
+                                    id="saveAccountButton"
+                                    class="btn btn-primary"
+                            >
+                                Créer le compte
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- LISTE DES COMPTES -->
+        <section class="accounts-list-section">
+
+            <article class="card account-card">
+
+                <div class="card-header accounts-list-header">
+
+                    <div>
+                        <h2 class="card-title">
+                            Mes comptes enregistrés
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Consultez et gérez vos comptes financiers.
+                        </p>
+                    </div>
+
+                    <button
+                            type="button"
+                            id="refreshAccountsButton"
+                            class="btn btn-outline-secondary btn-sm"
+                    >
+                        Actualiser
+                    </button>
+
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Contenu généré par accounts.js -->
+                    <div id="accountsList">
+
+                        <p class="accounts-loading">
+                            Chargement des comptes...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ========================================
+     MODAL DE MODIFICATION
+========================================= -->
+
+<div
+        class="modal fade"
+        id="editAccountModal"
+        tabindex="-1"
+        aria-labelledby="editAccountModalLabel"
+        aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content account-modal">
+
+            <!-- En-tête -->
+            <div class="modal-header">
+
+                <div>
+                    <h5
+                            class="modal-title"
+                            id="editAccountModalLabel"
+                    >
+                        Modifier le compte
+                    </h5>
+
+                    <p class="modal-subtitle">
+                        Modifiez les informations de votre compte.
+                    </p>
+                </div>
+
+                <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Fermer"
+                ></button>
+
+            </div>
+
+
+            <!-- Corps -->
+            <div class="modal-body">
+
+                <form id="editAccountForm">
+
+                    <label
+                            for="editAccountName"
+                            class="form-label"
+                    >
+                        Nom du compte
+                    </label>
+
+                    <input
+                            type="text"
+                            class="form-control"
+                            id="editAccountName"
+                            maxlength="100"
+                            required
+                    >
+
+                    <!-- Message d'erreur -->
+                    <p
+                            id="editAccountError"
+                            class="account-message account-error"
+                            role="alert"
+                    ></p>
+
+
+                    <!-- Boutons -->
+                    <div class="account-modal-actions">
+
+                        <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal"
+                        >
+                            Annuler
+                        </button>
+
+                        <button
+                                type="submit"
+                                id="updateAccountButton"
+                                class="btn btn-primary"
+                        >
+                            Enregistrer
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/accounts.js"></script>
+
+</body>
+</html>

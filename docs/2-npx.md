@@ -54,8 +54,9 @@ Démarrer un serveur HTTP local
 npx --yes http-server frontend -p 5500
 redémarrer :
 npx --yes http-server frontend -p 5500
-http://localhost:5500/pages/dashboard.html
 
+npx --yes http-server ./frontend -p 5500 -a 127.0.0.1
+http://localhost:5500/pages/dashboard.html
 
 Démarrer correctement ton serveur frontend
 cd frontend

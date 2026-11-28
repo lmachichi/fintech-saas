@@ -24,7 +24,9 @@ git subtree split --prefix=frontend main
 ====================================================
 `git branch -f frontend-deploy-ready xxxxxxxxxxxxxxxxxxxxxxxxxxx`
 Elle déplace uniquement ta branche locale frontend-deploy-ready vers la nouvelle version du frontend.
-`git log -1 --oneline frontend-deploy-ready`
+`
+git log -1 --oneline frontend-deploy-ready
+`
 Parfait ! La branche locale frontend-deploy-ready pointe maintenant vers 158d090.
 
 Étape 5 — Publier sur GitHub
