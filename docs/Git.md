@@ -1,28 +1,29 @@
-
-
-
-D'accord. Nous allons publier tous tes changements sur main, puis publier le frontend actualisé sur frontend-deploy-ready.
-=========================================================================================
-
-Voici ce que nous allons faire :
-Branche	Contenu
-main	Tous les fichiers : frontend, backend et documentation
-frontend-deploy-ready	Uniquement le frontend, prêt pour MonsterASP
-
-Étape 1 — Vérifier le dossier actuel
-====================================
-Ton git status affiche des chemins ../docs et ../src, ce qui laisse penser que tu es actuellement dans le dossier frontend.
-
-Exécute :
-pwd
-
 Étape 1 — Ajouter tous les changements
 ======================================
+pwd
 git add -A
 
-git status
+Étape 2 — Créer le commit sur main
+===================================
+git commit -m "feat: update fintech documentation, security and dark theme"
+git push origin main
+GitHub contient maintenant le commit a55b241 sur main.
 
+Étape 3 — Extraire le frontend
+===============================
+Nous allons maintenant créer la version frontend seule à partir de main.
+git subtree split --prefix=frontend main
 
+Étape 4 — Actualiser la branche frontend-deploy-ready
+====================================================
+git branch -f frontend-deploy-ready 158d090aa49cdd1810c04ab24ec2aeb894d41f42
+Elle déplace uniquement ta branche locale frontend-deploy-ready vers la nouvelle version du frontend.
+git log -1 --oneline frontend-deploy-ready
+Parfait ! La branche locale frontend-deploy-ready pointe maintenant vers 158d090.
+
+Étape 5 — Publier sur GitHub
+============================
+git push origin frontend-deploy-ready
 
 
 
