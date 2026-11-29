@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
-
 
 <head>
     <meta charset="UTF-8">
@@ -35,34 +33,43 @@
     <link rel="stylesheet" href="../assets/css/categories.css">
 </head>
 
-
 <body>
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
+    <!-- ========================================
+         SIDEBAR
+    ======================================== -->
+
     <aside class="sidebar">
 
         <div class="sidebar-brand">
-            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         width="28"
-                                         height="28"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="1.8"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round">
 
-                <path d="M5 5a10 10 0 0 0 0 14"/>
-                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
-                <path d="M19 5a10 10 0 0 1 0 14"/>
-                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
-                <rect x="10" y="7" width="4" height="10" rx="1"/>
-            </svg></div>
+            <div class="brand-icon">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="28"
+                        height="28"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                >
+                    <path d="M5 5a10 10 0 0 0 0 14"/>
+                    <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                    <path d="M19 5a10 10 0 0 1 0 14"/>
+                    <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                    <rect x="10" y="7" width="4" height="10" rx="1"/>
+                </svg>
+            </div>
+
             <span class="brand-name">Cash Flow</span>
+
         </div>
 
+        <!-- Navigation -->
         <nav class="sidebar-nav">
 
             <div class="nav-section-title">MENU PRINCIPAL</div>
@@ -99,6 +106,7 @@
 
         </nav>
 
+        <!-- Sidebar Footer -->
         <div class="sidebar-footer">
             <div class="sidebar-footer-text">FINTECH SaaS</div>
             <div class="sidebar-version">Version 1.0</div>
@@ -106,7 +114,19 @@
 
     </aside>
 
-    <!-- CONTENU PRINCIPAL -->
+    <!-- ========================================
+         MOBILE NAVIGATION OVERLAY
+    ======================================== -->
+
+    <div
+            class="drawer-overlay"
+            id="drawerOverlay"
+    ></div>
+
+    <!-- ========================================
+         CONTENU PRINCIPAL
+    ======================================== -->
+
     <main class="main-content">
 
         <!-- HEADER -->
@@ -119,29 +139,49 @@
 
             <div class="header-actions">
 
+                <!-- Mobile Navigation Drawer Toggle -->
+                <button
+                        type="button"
+                        class="drawer-toggle"
+                        id="drawerToggle"
+                        aria-label="Ouvrir le menu"
+                        aria-expanded="false"
+                        title="Ouvrir le menu"
+                >
+                    ☰
+                </button>
+
+                <!-- Theme Toggle -->
                 <button
                         type="button"
                         class="theme-toggle"
                         id="themeToggle"
                         aria-label="Changer le thème"
-                        title="Changer le thème">
+                        title="Changer le thème"
+                >
                     <span id="themeIcon">🌙</span>
                 </button>
 
+                <!-- User Profile -->
                 <div class="user-profile">
+
                     <div class="user-avatar">U</div>
 
                     <div class="user-info">
                         <div class="user-name" id="userName">Utilisateur</div>
                         <div class="user-role">Account Owner</div>
                     </div>
+
                 </div>
 
             </div>
 
         </header>
 
-        <!-- PAGE CONTENT -->
+        <!-- ========================================
+             PAGE CONTENT
+        ======================================== -->
+
         <div class="categories-page">
 
             <!-- ACTIONS -->
@@ -149,6 +189,7 @@
 
                 <div>
                     <h2 class="categories-section-title">Mes catégories</h2>
+
                     <p class="categories-section-description">
                         Gérez les catégories utilisées dans vos transactions.
                     </p>
@@ -157,7 +198,8 @@
                 <button
                         type="button"
                         class="btn btn-primary"
-                        id="addCategoryButton">
+                        id="addCategoryButton"
+                >
                     <i class="bi bi-plus-lg me-2"></i>
                     Nouvelle catégorie
                 </button>
@@ -168,18 +210,21 @@
             <div
                     id="categoryAlert"
                     class="alert d-none"
-                    role="alert">
-            </div>
+                    role="alert"
+            ></div>
 
             <!-- STATISTIQUES -->
             <div class="category-statistics">
 
                 <div class="card category-stat-card">
+
                     <div class="category-stat-content">
+
                         <div>
                             <div class="category-stat-label">
                                 Total des catégories
                             </div>
+
                             <div class="category-stat-value" id="totalCategories">
                                 0
                             </div>
@@ -188,15 +233,20 @@
                         <div class="category-stat-icon total-icon">
                             <i class="bi bi-tags"></i>
                         </div>
+
                     </div>
+
                 </div>
 
                 <div class="card category-stat-card">
+
                     <div class="category-stat-content">
+
                         <div>
                             <div class="category-stat-label">
                                 Catégories de revenus
                             </div>
+
                             <div class="category-stat-value income-value" id="incomeCategories">
                                 0
                             </div>
@@ -205,15 +255,20 @@
                         <div class="category-stat-icon income-icon">
                             <i class="bi bi-arrow-down-circle"></i>
                         </div>
+
                     </div>
+
                 </div>
 
                 <div class="card category-stat-card">
+
                     <div class="category-stat-content">
+
                         <div>
                             <div class="category-stat-label">
                                 Catégories de dépenses
                             </div>
+
                             <div class="category-stat-value expense-value" id="expenseCategories">
                                 0
                             </div>
@@ -222,7 +277,9 @@
                         <div class="category-stat-icon expense-icon">
                             <i class="bi bi-arrow-up-circle"></i>
                         </div>
+
                     </div>
+
                 </div>
 
             </div>
@@ -236,6 +293,7 @@
                         <h2 class="categories-section-title">
                             Liste des catégories
                         </h2>
+
                         <p class="categories-section-description">
                             Consultez et gérez vos catégories.
                         </p>
@@ -244,33 +302,39 @@
                     <div class="categories-filters">
 
                         <div class="category-filter">
-                            <label for="categoryTypeFilter">Type</label>
+
+                            <label for="categoryTypeFilter">
+                                Type
+                            </label>
 
                             <select
                                     class="form-select"
                                     id="categoryTypeFilter"
-                                    aria-label="Filtrer par type">
-
+                                    aria-label="Filtrer par type"
+                            >
                                 <option value="ALL">Tous les types</option>
                                 <option value="INCOME">Revenus</option>
                                 <option value="EXPENSE">Dépenses</option>
-
                             </select>
+
                         </div>
 
                         <div class="category-filter">
-                            <label for="categoryStatusFilter">Statut</label>
+
+                            <label for="categoryStatusFilter">
+                                Statut
+                            </label>
 
                             <select
                                     class="form-select"
                                     id="categoryStatusFilter"
-                                    aria-label="Filtrer par statut">
-
+                                    aria-label="Filtrer par statut"
+                            >
                                 <option value="ALL">Tous les statuts</option>
                                 <option value="ACTIVE">Actives</option>
                                 <option value="INACTIVE">Désactivées</option>
-
                             </select>
+
                         </div>
 
                     </div>
@@ -297,10 +361,12 @@
 
                             <tr>
                                 <td colspan="5" class="text-center py-5">
+
                                     <div class="category-loading">
                                         <span class="spinner-border spinner-border-sm me-2"></span>
                                         Chargement des catégories...
                                     </div>
+
                                 </td>
                             </tr>
 
@@ -320,13 +386,17 @@
 
 </div>
 
-<!-- MODAL : CRÉATION / MODIFICATION -->
+<!-- ========================================
+     MODAL : CRÉATION / MODIFICATION
+======================================== -->
+
 <div
         class="modal fade"
         id="categoryModal"
         tabindex="-1"
         aria-labelledby="categoryModalTitle"
-        aria-hidden="true">
+        aria-hidden="true"
+>
 
     <div class="modal-dialog modal-dialog-centered">
 
@@ -344,8 +414,8 @@
                             type="button"
                             class="btn-close"
                             data-bs-dismiss="modal"
-                            aria-label="Fermer">
-                    </button>
+                            aria-label="Fermer"
+                    ></button>
 
                 </div>
 
@@ -354,6 +424,7 @@
                     <input type="hidden" id="categoryId">
 
                     <div class="mb-3">
+
                         <label for="categoryName" class="form-label">
                             Nom de la catégorie
                         </label>
@@ -364,10 +435,13 @@
                                 id="categoryName"
                                 maxlength="100"
                                 placeholder="Exemple : Restaurant"
-                                required>
+                                required
+                        >
+
                     </div>
 
                     <div class="mb-3">
+
                         <label for="categoryType" class="form-label">
                             Type de catégorie
                         </label>
@@ -375,19 +449,19 @@
                         <select
                                 class="form-select"
                                 id="categoryType"
-                                required>
-
+                                required
+                        >
                             <option value="INCOME">Revenu</option>
                             <option value="EXPENSE" selected>Dépense</option>
-
                         </select>
+
                     </div>
 
                     <div
                             id="categoryFormError"
                             class="alert alert-danger d-none"
-                            role="alert">
-                    </div>
+                            role="alert"
+                    ></div>
 
                 </div>
 
@@ -396,14 +470,16 @@
                     <button
                             type="button"
                             class="btn btn-outline-secondary"
-                            data-bs-dismiss="modal">
+                            data-bs-dismiss="modal"
+                    >
                         Annuler
                     </button>
 
                     <button
                             type="submit"
                             class="btn btn-primary"
-                            id="saveCategoryButton">
+                            id="saveCategoryButton"
+                    >
                         Enregistrer
                     </button>
 
@@ -417,7 +493,10 @@
 
 </div>
 
-<!-- SCRIPTS -->
+<!-- ========================================
+     SCRIPTS
+======================================== -->
+
 <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <script src="../assets/js/api.js"></script>

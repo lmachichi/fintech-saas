@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Compatibilité iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cash Flow">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+    <meta name="description" content="FINTECH - Créez votre espace financier personnel.">
+
+    <title>Cash Flow | Créer un compte</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body class="landing-page">
+
+<header class="landing-header">
+
+    <a href="login.html" class="landing-brand">
+        <span class="brand-symbol">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="28"
+                 height="28"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M5 5a10 10 0 0 0 0 14"/>
+                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                <path d="M19 5a10 10 0 0 1 0 14"/>
+                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                <rect x="10" y="7" width="4" height="10" rx="1"/>
+            </svg>
+        </span>
+
+        <span>Cash Flow</span>
+    </a>
+
+    <div class="header-actions">
+        <span class="header-tagline">Votre espace financier intelligent</span>
+
+        <button type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Activer le mode sombre">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </div>
+
+</header>
+
+<main class="landing-main">
+
+    <!-- Présentation de FINTECH -->
+    <section class="hero-section">
+
+        <div class="hero-badge">
+            <span class="status-dot"></span>
+            Votre gestion financière, simplifiée
+        </div>
+
+        <h1>
+            Prenez le contrôle de vos
+            <span>finances.</span>
+        </h1>
+
+        <p class="hero-description">
+            FINTECH vous accompagne dans la gestion de votre argent.
+            Suivez vos revenus, maîtrisez vos dépenses et prenez
+            de meilleures décisions financières depuis une seule plateforme.
+        </p>
+
+        <div class="hero-features">
+
+            <div class="feature-item">
+                <div class="feature-icon">↗</div>
+                <div>
+                    <h3>Suivez vos revenus</h3>
+                    <p>Visualisez vos entrées d'argent et leur évolution.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">⌁</div>
+                <div>
+                    <h3>Maîtrisez vos dépenses</h3>
+                    <p>Analysez vos dépenses et gardez le contrôle.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">◷</div>
+                <div>
+                    <h3>Planifiez votre budget</h3>
+                    <p>Définissez vos objectifs et suivez votre progression.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-trust">
+            <span class="trust-icon">🔒</span>
+            <span>Un espace personnel conçu pour protéger vos données financières.</span>
+        </div>
+
+    </section>
+
+    <!-- Inscription -->
+    <section class="login-section">
+
+        <div class="login-card">
+
+            <div class="login-header">
+                <div class="login-icon">👋</div>
+
+                <h2>Créer votre compte</h2>
+
+                <p>Rejoignez Cash Flow et prenez le contrôle de vos finances.</p>
+            </div>
+
+            <form id="signupForm">
+
+
+                <div class="form-group">
+                    <label for="companyName">Nom de l'entreprise</label>
+
+                    <input
+                            type="text"
+                            id="companyName"
+                            name="companyName"
+                            placeholder="Nom de votre entreprise"
+                            autocomplete="organization"
+                            maxlength="150"
+                            required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+
+                    <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Votre nom complet"
+                            autocomplete="name"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            autocomplete="email"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Créer un mot de passe"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmer le mot de passe</label>
+
+                    <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirmer votre mot de passe"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                    >
+                </div>
+
+                <button type="submit" id="signupButton">
+                    Créer mon compte
+                    <span>→</span>
+                </button>
+
+                <p id="signupError" role="alert"></p>
+
+            </form>
+
+            <div class="login-security">
+                <span>🔐</span>
+                <span>Vos informations personnelles sont protégées.</span>
+            </div>
+
+            <p class="login-footer">
+                Vous avez déjà un compte ?
+                <a href="login.html">Se connecter</a>
+            </p>
+
+        </div>
+
+        <p class="login-footer">
+            En utilisant FINTECH, vous accédez à votre espace financier personnel.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="landing-footer">
+    <p>© 2026 FINTECH. Tous droits réservés.</p>
+    <p>Votre argent. Votre vision. Votre contrôle.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+    // Gestion du thème clair / sombre
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const html = document.documentElement;
+
+    function applyTheme(theme) {
+        html.setAttribute("data-theme", theme);
+
+        themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"
+        );
+
+        localStorage.setItem("theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = html.getAttribute("data-theme");
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+</script>
+
+</body>
+</html>

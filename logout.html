@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Déconnexion - Cash Flow</title>
+</head>
+
+<body>
+
+<main>
+    <h1>Déconnexion</h1>
+    <p id="logoutMessage">Déconnexion en cours...</p>
+</main>
+
+<script>
+    // Supprimer uniquement le token JWT
+    localStorage.removeItem("token");
+
+    // Conserver le thème et les autres préférences
+    // Rediriger vers la page de connexion
+    window.location.replace("login.html");
+</script>
+
+</body>
+
+</html>

@@ -1,5 +1,20 @@
 
 // ========================================
+// PROTECTION DES PAGES PRIVÉES
+// ========================================
+
+// Vérifier si l'utilisateur ouvre une page privée
+const isProtectedPage = window.location.pathname.includes("/pages/");
+
+// Vérifier si un token existe
+const token = localStorage.getItem("token");
+
+// Rediriger vers la connexion si aucun token n'existe
+if (isProtectedPage && !token) {
+    window.location.replace("../login.html");
+}
+
+// ========================================
 // GESTION DU THÈME CLAIR / SOMBRE
 // ========================================
 
@@ -100,3 +115,69 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+
+
+// ========================================
+// MOBILE NAVIGATION DRAWER
+// ========================================
+
+const drawerToggle = document.getElementById("drawerToggle");
+const drawerOverlay = document.getElementById("drawerOverlay");
+const sidebar = document.querySelector(".sidebar");
+
+// Ouvrir le menu
+function openDrawer() {
+
+    if (!sidebar || !drawerOverlay) return;
+
+    sidebar.classList.add("open");
+    drawerOverlay.classList.add("active");
+
+    document.body.classList.add("drawer-open");
+
+    drawerToggle?.setAttribute("aria-expanded", "true");
+}
+
+// Fermer le menu
+function closeDrawer() {
+
+    if (!sidebar || !drawerOverlay) return;
+
+    sidebar.classList.remove("open");
+    drawerOverlay.classList.remove("active");
+
+    document.body.classList.remove("drawer-open");
+
+    drawerToggle?.setAttribute("aria-expanded", "false");
+}
+
+// Écouter le bouton ☰
+if (drawerToggle) {
+
+    drawerToggle.addEventListener("click", function () {
+
+        if (sidebar.classList.contains("open")) {
+            closeDrawer();
+        } else {
+            openDrawer();
+        }
+
+    });
+
+}
+
+// Fermer en cliquant sur le fond sombre
+if (drawerOverlay) {
+
+    drawerOverlay.addEventListener("click", closeDrawer);
+
+}
+
+// Fermer avec la touche Échap
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeDrawer();
+    }
+
+});

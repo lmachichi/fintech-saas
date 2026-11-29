@@ -337,6 +337,38 @@ button {
     gap: 20px;
 }
 
+
+                              /* Bouton d'ouverture du menu mobile */
+
+                              .drawer-toggle {
+                                  display: none;
+
+                                  width: 42px;
+                                  height: 42px;
+
+                                  align-items: center;
+                                  justify-content: center;
+
+                                  border: 1px solid var(--color-border);
+                                  border-radius: 50%;
+
+                                  background-color: var(--color-surface);
+                                  color: var(--color-text);
+
+                                  font-size: 24px;
+                                  cursor: pointer;
+
+                                  transition:
+                                          background-color 0.2s ease,
+                                          border-color 0.2s ease;
+                              }
+
+                              .drawer-toggle:hover {
+                                  background-color: var(--color-surface-secondary);
+                              }
+
+
+
 /* Bouton de thème */
 
 .theme-toggle {
@@ -404,6 +436,41 @@ button {
     color: var(--color-text-secondary);
     font-size: 12px;
 }
+
+
+                              /* Bouton de déconnexion */
+
+                              .logout-button {
+                                  display: inline-flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  gap: 8px;
+
+                                  padding: 10px 14px;
+
+                                  border: 1px solid var(--color-border);
+                                  border-radius: 8px;
+
+                                  background-color: var(--color-surface);
+                                  color: var(--color-text-secondary);
+
+                                  font-size: 13px;
+                                  font-weight: 500;
+                                  text-decoration: none;
+
+                                  transition:
+                                          background-color 0.2s ease,
+                                          color 0.2s ease,
+                                          border-color 0.2s ease;
+                              }
+
+                              .logout-button:hover {
+                                  background-color: #dc2626;
+                                  border-color: #dc2626;
+                                  color: #ffffff;
+                              }
+
+
 
 /* ========================================
 7. BOUTONS COMMUNS
@@ -733,33 +800,154 @@ textarea.form-control {
         padding: 0 12px;
     }
 
+    /* ========================================
+       MOBILE - NAVIGATION DRAWER
+    ======================================== */
+
     .app-layout {
-        flex-direction: column;
+        display: flex;
+        flex-direction: row;
     }
+
+    /* Panneau latéral */
 
     .sidebar {
-        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 280px;
         min-width: 0;
-        min-height: auto;
+        height: 100vh;
+        height: 100dvh;
 
-        padding: 16px;
+        padding: 24px 16px;
 
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        flex-direction: column;
+
+        overflow-y: auto;
+
+        background-color: var(--color-surface);
+        border-right: 1px solid var(--color-border);
+
+        z-index: 1001;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
     }
 
+    /* Drawer ouvert */
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* Navigation verticale */
+
     .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+
+        width: 100%;
         gap: 6px;
-        margin-top: 16px;
+        margin-top: 30px;
     }
 
     .sidebar-nav a,
     .sidebar-nav .nav-link {
-        padding: 8px 10px;
-        font-size: 13px;
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 14px;
+        font-size: 14px;
     }
+
+    /* Icônes */
+
+    .nav-icon {
+        width: 24px;
+        min-width: 24px;
+        font-size: 18px;
+    }
+
+    /* Menu actif */
+
+    .sidebar-nav a.active,
+    .sidebar-nav .nav-link.active {
+        border-left: 3px solid var(--color-primary);
+    }
+
+    /* Footer masqué sur mobile */
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* Fond sombre derrière le Drawer */
+
+    .drawer-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+
+        background-color: rgba(0, 0, 0, 0.55);
+
+        z-index: 1000;
+    }
+
+    .drawer-overlay.active {
+        display: block;
+    }
+
+    /* Bloquer le défilement lorsque le menu est ouvert */
+
+    body.drawer-open {
+        overflow: hidden;
+    }
+
+
+    /* Titre du menu */
+
+    .nav-section-title {
+        margin-bottom: 8px;
+        padding-left: 12px;
+    }
+
+    /* Liens de navigation */
+
+    .sidebar-nav a,
+    .sidebar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        min-height: 46px;
+
+        padding: 12px 14px;
+
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    /* Icônes */
+
+    .nav-icon {
+        width: 24px;
+        min-width: 24px;
+        font-size: 18px;
+    }
+
+    /* Élément actif */
+
+    .sidebar-nav a.active,
+    .sidebar-nav .nav-link.active {
+        border-left: 3px solid var(--color-primary);
+    }
+
 
     .sidebar-footer {
         display: none;
@@ -805,5 +993,9 @@ textarea.form-control {
     .table td {
         padding: 10px;
         white-space: nowrap;
+    }
+
+    .drawer-toggle {
+        display: inline-flex !important;
     }
 }
