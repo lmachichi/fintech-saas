@@ -17,6 +17,7 @@ GitHub contient maintenant le commit a55b241 sur main.
 ===============================
 Nous allons maintenant créer la version frontend seule à partir de main.
 `
+cd ..
 git subtree split --prefix=frontend main
 `
 

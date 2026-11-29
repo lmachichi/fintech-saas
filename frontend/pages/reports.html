@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
-
 
 <head>
     <meta charset="UTF-8">
@@ -35,7 +33,6 @@
     <link rel="stylesheet" href="../assets/css/reports.css">
 </head>
 
-
 <body>
 
 <div class="app-layout">
@@ -44,22 +41,25 @@
     <aside class="sidebar">
 
         <div class="sidebar-brand">
-            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         width="28"
-                                         height="28"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="1.8"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     width="28"
+                     height="28"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-                <path d="M5 5a10 10 0 0 0 0 14"/>
-                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
-                <path d="M19 5a10 10 0 0 1 0 14"/>
-                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
-                <rect x="10" y="7" width="4" height="10" rx="1"/>
-            </svg></div>
+                    <path d="M5 5a10 10 0 0 0 0 14"/>
+                    <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                    <path d="M19 5a10 10 0 0 1 0 14"/>
+                    <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                    <rect x="10" y="7" width="4" height="10" rx="1"/>
+                </svg>
+            </div>
+
             <span class="brand-name">Cash Flow</span>
         </div>
 
@@ -106,6 +106,9 @@
 
     </aside>
 
+    <!-- OVERLAY DU MENU MOBILE -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
@@ -119,6 +122,19 @@
 
             <div class="header-actions">
 
+                <!-- Bouton menu mobile -->
+                <button
+                        type="button"
+                        class="drawer-toggle"
+                        id="drawerToggle"
+                        aria-label="Ouvrir le menu"
+                        aria-expanded="false"
+                        aria-controls="drawerOverlay"
+                        title="Ouvrir le menu">
+                    ☰
+                </button>
+
+                <!-- Changement de thème -->
                 <button
                         type="button"
                         class="theme-toggle"
@@ -128,6 +144,7 @@
                     <span id="themeIcon">🌙</span>
                 </button>
 
+                <!-- Profil utilisateur -->
                 <div class="user-profile">
 
                     <div class="user-avatar">U</div>

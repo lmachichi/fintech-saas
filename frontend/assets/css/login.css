@@ -261,7 +261,7 @@ html[data-theme="dark"] .landing-page {
 }
 
 /* ========================================
-   7. SECTION LOGIN
+   7. SECTION LOGIN / SIGNUP
 ======================================== */
 
 .login-section {
@@ -327,7 +327,8 @@ html[data-theme="dark"] .landing-page {
    8. FORMULAIRE
 ======================================== */
 
-#loginForm {
+#loginForm,
+#signupForm {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -376,10 +377,11 @@ html[data-theme="dark"] .landing-page {
 }
 
 /* ========================================
-   9. BOUTON DE CONNEXION
+   9. BOUTONS DE CONNEXION ET INSCRIPTION
 ======================================== */
 
-#loginButton {
+#loginButton,
+#signupButton {
     width: 100%;
     min-height: 50px;
 
@@ -407,25 +409,28 @@ html[data-theme="dark"] .landing-page {
             transform 0.2s;
 }
 
-#loginButton:hover:not(:disabled) {
+#loginButton:hover:not(:disabled),
+#signupButton:hover:not(:disabled) {
     background: var(--landing-primary-hover);
     transform: translateY(-1px);
 }
 
-#loginButton:active {
+#loginButton:active,
+#signupButton:active {
     transform: translateY(0);
 }
 
-#loginButton:disabled {
+#loginButton:disabled,
+#signupButton:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
 
 /* ========================================
-   10. MESSAGE D'ERREUR
+   10. MESSAGES D'ERREUR
 ======================================== */
-
-#loginError {
+#loginError,
+#signupError {
     display: none;
 
     margin-top: 16px;

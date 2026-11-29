@@ -1,38 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
 
 <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- PWA -->
-        <link rel="manifest" href="../manifest.json">
-        <meta name="theme-color" content="#0f172a">
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#0f172a">
 
-        <!-- Compatibilité iOS -->
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="apple-mobile-web-app-title" content="Cash Flow">
-        <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+    <!-- Compatibilité iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cash Flow">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
 
-        <title>Budgets | Cash Flow</title>
+    <title>Budgets | Cash Flow</title>
 
-        <!-- Bootstrap -->
-        <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
 
-        <!-- Bootstrap Icons -->
-        <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
 
-        <!-- Police Inter -->
-        <link rel="stylesheet" href="../assets/vendor/fonts/inter/inter.css">
+    <!-- Police Inter -->
+    <link rel="stylesheet" href="../assets/vendor/fonts/inter/inter.css">
 
-        <!-- CSS global -->
-        <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- CSS global -->
+    <link rel="stylesheet" href="../assets/css/style.css">
 
-        <!-- CSS spécifique -->
-        <link rel="stylesheet" href="../assets/css/budgets.css">
-    </head>
+    <!-- CSS spécifique -->
+    <link rel="stylesheet" href="../assets/css/budgets.css">
+</head>
 
 <body>
 
@@ -42,22 +41,25 @@
     <aside class="sidebar">
 
         <div class="sidebar-brand">
-            <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         width="28"
-                                         height="28"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="1.8"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     width="28"
+                     height="28"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-                <path d="M5 5a10 10 0 0 0 0 14"/>
-                <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
-                <path d="M19 5a10 10 0 0 1 0 14"/>
-                <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
-                <rect x="10" y="7" width="4" height="10" rx="1"/>
-            </svg></div>
+                    <path d="M5 5a10 10 0 0 0 0 14"/>
+                    <path d="M8 8a5.5 5.5 0 0 0 0 8"/>
+                    <path d="M19 5a10 10 0 0 1 0 14"/>
+                    <path d="M16 8a5.5 5.5 0 0 1 0 8"/>
+                    <rect x="10" y="7" width="4" height="10" rx="1"/>
+                </svg>
+            </div>
+
             <span class="brand-name">Cash Flow</span>
         </div>
 
@@ -104,6 +106,9 @@
 
     </aside>
 
+    <!-- OVERLAY DU MENU MOBILE -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
@@ -117,6 +122,19 @@
 
             <div class="header-actions">
 
+                <!-- Bouton menu mobile -->
+                <button
+                        type="button"
+                        class="drawer-toggle"
+                        id="drawerToggle"
+                        aria-label="Ouvrir le menu"
+                        aria-expanded="false"
+                        aria-controls="drawerOverlay"
+                        title="Ouvrir le menu">
+                    ☰
+                </button>
+
+                <!-- Changement de thème -->
                 <button
                         type="button"
                         class="theme-toggle"
@@ -126,6 +144,7 @@
                     <span id="themeIcon">🌙</span>
                 </button>
 
+                <!-- Profil utilisateur -->
                 <div class="user-profile">
 
                     <div class="user-avatar">U</div>
@@ -134,6 +153,7 @@
                         <div class="user-name" id="userName">
                             Utilisateur
                         </div>
+
                         <div class="user-role">
                             Account Owner
                         </div>
@@ -154,6 +174,7 @@
                     <h2 class="budgets-section-title">
                         Vue d'ensemble
                     </h2>
+
                     <p class="budgets-section-description">
                         Consultez vos limites budgétaires et vos dépenses.
                     </p>
@@ -169,9 +190,11 @@
                             <div class="budget-stat-label">
                                 Budgets actifs
                             </div>
+
                             <div class="budget-stat-value" id="totalBudgets">
                                 0
                             </div>
+
                             <p class="budget-stat-description">
                                 Nombre de budgets actifs
                             </p>
@@ -189,9 +212,11 @@
                             <div class="budget-stat-label">
                                 Total des limites
                             </div>
+
                             <div class="budget-stat-value" id="totalBudgetLimits">
                                 -
                             </div>
+
                             <p class="budget-stat-description">
                                 Somme des limites budgétaires
                             </p>
@@ -209,9 +234,11 @@
                             <div class="budget-stat-label">
                                 Total dépensé
                             </div>
+
                             <div class="budget-stat-value expense-value" id="totalBudgetSpent">
                                 -
                             </div>
+
                             <p class="budget-stat-description">
                                 Dépenses enregistrées
                             </p>
@@ -229,9 +256,11 @@
                             <div class="budget-stat-label">
                                 Montant restant
                             </div>
+
                             <div class="budget-stat-value income-value" id="totalBudgetRemaining">
                                 -
                             </div>
+
                             <p class="budget-stat-description">
                                 Limites moins dépenses
                             </p>
@@ -253,6 +282,7 @@
                         <h2 class="budgets-section-title" id="budgetFormTitle">
                             Nouveau budget
                         </h2>
+
                         <p class="budgets-section-description">
                             Définissez une limite de dépenses pour un compte et une catégorie.
                         </p>
@@ -368,6 +398,7 @@
                                     type="submit"
                                     class="btn btn-primary"
                                     id="saveBudgetButton">
+
                                 <i class="bi bi-check-lg me-2"></i>
                                 Enregistrer le budget
                             </button>
@@ -396,6 +427,7 @@
                         <h2 class="budgets-section-title">
                             Mes budgets
                         </h2>
+
                         <p class="budgets-section-description">
                             Suivez vos dépenses et vos limites mensuelles.
                         </p>
@@ -478,5 +510,4 @@
 <script src="../assets/js/budgets.js"></script>
 
 </body>
-
 </html>
