@@ -278,7 +278,22 @@ function displayTransactions() {
 
     }
 
-    transactions.forEach(transaction => {
+    // Trier les transactions de la plus récente à la plus ancienne.
+    const sortedTransactions = [...transactions].sort((a, b) => {
+
+        const dateA = a.transactionDate || "";
+        const dateB = b.transactionDate || "";
+
+        if (dateA !== dateB) {
+            return dateB.localeCompare(dateA);
+        }
+
+        return (b.createdAt || "").localeCompare(a.createdAt || "");
+
+    });
+
+// Afficher les transactions triées.
+    sortedTransactions.forEach(transaction => {
 
         const row = document.createElement("tr");
 
