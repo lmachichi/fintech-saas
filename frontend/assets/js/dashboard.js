@@ -569,7 +569,7 @@ function displayRecentTransactions(accounts, transactions) {
 
         const cell = document.createElement("td");
 
-        cell.colSpan = 100;
+        cell.colSpan = 5;
 
         cell.textContent = "Aucune transaction disponible.";
 
@@ -607,7 +607,7 @@ function displayRecentTransactions(accounts, transactions) {
             return (b.createdAt || "").localeCompare(a.createdAt || "");
 
         })
-        .slice(0, 5);
+        .slice(0, 100);
 
     recentTransactions.forEach(transaction => {
 
