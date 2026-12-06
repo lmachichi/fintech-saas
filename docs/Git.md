@@ -8,7 +8,7 @@ git add -A
 Étape 2 — Créer le commit sur main
 ===================================
 `
-git commit -m "feat: security and dark theme"
+git commit -m "feat: last 50"
 git push origin main
 `
 GitHub contient maintenant le commit a55b241 sur main.
