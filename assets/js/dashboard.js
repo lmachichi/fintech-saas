@@ -569,7 +569,7 @@ function displayRecentTransactions(accounts, transactions) {
 
         const cell = document.createElement("td");
 
-        cell.colSpan = 5;
+        cell.colSpan = 50;
 
         cell.textContent = "Aucune transaction disponible.";
 
