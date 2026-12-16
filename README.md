@@ -1,4 +1,4 @@
-# FINTECH SaaS
+## FINTECH SaaS
 
 API REST de gestion financière multi-tenant, développée avec Java 25 et Spring Boot. Les entreprises partagent l’application et la base de données; les données métier sont rattachées à un tenant.
 
